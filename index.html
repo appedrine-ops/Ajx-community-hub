@@ -15,9 +15,6 @@
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
 <title>AJX Savings Hub</title>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
 <style>
 :root{--bg-black:#030712;--card-bg:#111827;--border-color:#1f293d;--accent-cyan:#38bdf8;--accent-yellow:#facc15;--accent-red:#ef4444;--accent-emerald:#10b981;--text-muted:#94a3b8}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Times New Roman',Times,serif,Georgia,-apple-system,sans-serif}
@@ -66,7 +63,7 @@ h2.t{text-align:center;margin:8px 0 14px}
 .card .row span:first-child{color:var(--text-muted)}
 .card .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:.78rem;font-weight:700;background:#334155}
-.tag.awaiting{background:#92400e}.tag.active{background:#065f46}.tag.ready{background:#1d4ed8}.tag.paid{background:#047857}.tag.cancelled{background:#7c2d12}.tag.withdraw_requested{background:#b45309}
+.tag.awaiting{background:#92400e}.tag.active{background:#065f46}.tag.ready{background:#1d4ed8}.tag.paid{background:#047857}.tag.cancelled,.tag.rejected{background:#7c2d12}.tag.withdraw_requested{background:#b45309}
 .empty{text-align:center;color:var(--text-muted);padding:22px 8px}
 .note{color:var(--text-muted);font-size:.85rem;text-align:center;margin:10px 0 18px;line-height:1.4}
 .raffle-wheel-box{border:1px solid var(--border-color);border-radius:12px;padding:18px;text-align:center}
@@ -117,6 +114,49 @@ h2.t{text-align:center;margin:8px 0 14px}
 .pbar{height:8px;border-radius:6px;background:#1e293b;margin:6px 0 8px;overflow:hidden}.pfill{height:100%;background:linear-gradient(90deg,#38bdf8,#34d399);border-radius:6px;transition:width .6s}
 .gd{background:#0b1220;border:1px solid #1e293b;border-radius:14px;margin-bottom:10px;padding:0 14px}.gd summary{padding:14px 0;color:#fff;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none}.gd summary::-webkit-details-marker{display:none}.gd summary i{width:34px;height:34px;border-radius:10px;background:#1e3a8a;color:#93c5fd;display:flex;align-items:center;justify-content:center;flex:0 0 auto}.gd summary::after{content:'+';margin-left:auto;color:#7dd3fc;font-size:1.3rem}.gd[open] summary::after{content:'−'}.gd .gb{padding:0 0 14px;color:#94a3b8;line-height:1.55;font-size:.95rem}.gd .gb p{margin:0 0 8px}.gd .gb b{color:#e2e8f0}
 .flow{display:flex;margin:10px 0 6px}.flow div{flex:1;text-align:center;font-size:.68rem;color:#64748b}.flow i{display:block;width:24px;height:24px;border-radius:50%;background:#1e293b;margin:0 auto 4px;line-height:24px;font-style:normal;font-size:.75rem;color:#94a3b8}.flow .done i{background:#0e7490;color:#fff}.flow .done{color:#7dd3fc}.flow .cur i{background:#38bdf8;color:#03111f;box-shadow:0 0 0 4px rgba(56,189,248,.25)}.flow .cur{color:#e2e8f0;font-weight:700}
+.fa-solid,.fa-regular{display:inline-flex;align-items:center;justify-content:center;font-style:normal;line-height:1;vertical-align:-.125em}.fa-solid::before,.fa-regular::before{content:'';display:block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.fa-lock{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E")}
+.fa-key{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4'/%3E%3C/svg%3E")}
+.fa-hand-holding-dollar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='1' x2='12' y2='23'/%3E%3Cpath d='M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/%3E%3C/svg%3E")}
+.fa-gears{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'/%3E%3C/svg%3E")}
+.fa-wallet{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='20' height='14' rx='2'/%3E%3Cpath d='M2 10h20'/%3E%3Ccircle cx='17' cy='15' r='1.3'/%3E%3C/svg%3E")}
+.fa-user{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E")}
+.fa-plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E")}
+.fa-piggy-bank{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='11' cy='12' rx='8' ry='6'/%3E%3Cpath d='M19 9l2-2M7 18v2.5M15 18v2.5M10 6.2h3'/%3E%3Ccircle cx='8' cy='10.5' r='.9'/%3E%3C/svg%3E")}
+.fa-mobile-screen{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='2' width='14' height='20' rx='2' ry='2'/%3E%3Cline x1='12' y1='18' x2='12.01' y2='18'/%3E%3C/svg%3E")}
+.fa-download{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3Cline x1='12' y1='15' x2='12' y2='3'/%3E%3C/svg%3E")}
+.fa-dharmachakra{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Cpath d='M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5'/%3E%3C/svg%3E")}
+.fa-clock-rotate-left{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='1 4 1 10 7 10'/%3E%3Cpath d='M3.51 15a9 9 0 1 0 2.13-9.36L1 10'/%3E%3Cpolyline points='12 7 12 12 15 14'/%3E%3C/svg%3E")}
+.fa-circle-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolyline points='8 12 11 15 16 9'/%3E%3C/svg%3E")}
+.fa-bell{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9'/%3E%3Cpath d='M13.73 21a2 2 0 0 1-3.46 0'/%3E%3C/svg%3E")}
+.fa-angle-left{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E")}
+.fa-users{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E")}
+.fa-user-shield{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3Cpath d='M8 17c1-2 2.5-3 4-3s3 1 4 3'/%3E%3C/svg%3E")}
+.fa-user-plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='8.5' cy='7' r='4'/%3E%3Cline x1='20' y1='8' x2='20' y2='14'/%3E%3Cline x1='23' y1='11' x2='17' y2='11'/%3E%3C/svg%3E")}
+.fa-sun{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cline x1='12' y1='1' x2='12' y2='3'/%3E%3Cline x1='12' y1='21' x2='12' y2='23'/%3E%3Cline x1='4.22' y1='4.22' x2='5.64' y2='5.64'/%3E%3Cline x1='18.36' y1='18.36' x2='19.78' y2='19.78'/%3E%3Cline x1='1' y1='12' x2='3' y2='12'/%3E%3Cline x1='21' y1='12' x2='23' y2='12'/%3E%3Cline x1='4.22' y1='19.78' x2='5.64' y2='18.36'/%3E%3Cline x1='18.36' y1='5.64' x2='19.78' y2='4.22'/%3E%3C/svg%3E")}
+.fa-share-nodes{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cline x1='8.59' y1='13.51' x2='15.42' y2='17.49'/%3E%3Cline x1='15.41' y1='6.51' x2='8.59' y2='10.49'/%3E%3C/svg%3E")}
+.fa-scale-balanced{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M5 21h14M3 8h18'/%3E%3Cpath d='M6 8l-3 7a3 3 0 0 0 6 0zM18 8l-3 7a3 3 0 0 0 6 0z'/%3E%3C/svg%3E")}
+.fa-right-from-bracket{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' y1='12' x2='9' y2='12'/%3E%3C/svg%3E")}
+.fa-receipt{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z'/%3E%3Cpath d='M9 8h6M9 12h6'/%3E%3C/svg%3E")}
+.fa-paper-plane{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='22' y1='2' x2='11' y2='13'/%3E%3Cpolygon points='22 2 15 22 11 13 2 9 22 2'/%3E%3C/svg%3E")}
+.fa-list-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h12M9 12h12M9 18h12'/%3E%3Cpolyline points='3 6 4 7 6 5'/%3E%3Cpolyline points='3 12 4 13 6 11'/%3E%3Cpolyline points='3 18 4 19 6 17'/%3E%3C/svg%3E")}
+.fa-house{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E")}
+.fa-hourglass-half{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2h12v4l-6 6 6 6v4H6v-4l6-6-6-6z'/%3E%3C/svg%3E")}
+.fa-headset{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18v-6a9 9 0 0 1 18 0v6'/%3E%3Cpath d='M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z'/%3E%3C/svg%3E")}
+.fa-eye-slash{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/%3E%3Cline x1='1' y1='1' x2='23' y2='23'/%3E%3C/svg%3E")}
+.fa-eye{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+.fa-database{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M21 12c0 1.66-4 3-9 3s-9-1.34-9-3'/%3E%3Cpath d='M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5'/%3E%3C/svg%3E")}
+.fa-credit-card{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='4' width='22' height='16' rx='2'/%3E%3Cline x1='1' y1='10' x2='23' y2='10'/%3E%3C/svg%3E")}
+.fa-comments{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E")}
+.fa-camera{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E")}
+.fa-border-all{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M12 3v18M3 12h18'/%3E%3C/svg%3E")}
+.fa-book-open{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E")}
+.fa-arrow-left{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' y1='12' x2='5' y2='12'/%3E%3Cpolyline points='12 19 5 12 12 5'/%3E%3C/svg%3E")}
+.my-sec{color:#7dd3fc;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:2px 12px 10px}.my-menu-grid{margin-bottom:16px}.my-menu-box .my-menu-grid:last-child{margin-bottom:0}
+.net-tile{flex:1;border-radius:14px;padding:14px 0;text-align:center;font-weight:900;font-size:1.15rem;border:3px solid transparent;cursor:pointer;opacity:.75}.net-tile.sel{border-color:#fff;opacity:1}
+.fa-bolt{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/%3E%3C/svg%3E")}
+body.lite *{animation:none!important;transition:none!important}
+.ag{display:none}.ag.on{display:block}
 .sec{font-size:1.1rem;font-weight:700;margin:20px 0 10px;color:var(--accent-yellow)}
 </style>
 </head>
@@ -148,6 +188,7 @@ h2.t{text-align:center;margin:8px 0 14px}
     <label style="display:flex;align-items:center;gap:8px;margin:10px 0;color:#94a3b8;font-size:.9rem"><input type="checkbox" id="lKeep" style="width:18px;height:18px"> Keep me signed in on this phone</label>
     <button type="submit" class="btn-submit" id="lBtn">Login</button>
     <div class="auth-footer"><a data-go="registerPage"><i class="fa-solid fa-angle-left"></i> Register</a><a id="forgot">Forgot your password?</a></div>
+    <div class="auth-footer" style="justify-content:center"><a data-go="termsPage" style="font-size:.85rem">Terms of Use and Privacy</a></div>
   </form>
 </div></div>
 
@@ -160,10 +201,38 @@ h2.t{text-align:center;margin:8px 0 14px}
     <div class="input-group"><i class="fa-solid fa-mobile-screen left-icon"></i><input type="tel" id="rPhone" class="input-field" placeholder="Phone Number" required></div>
     <div class="input-group"><i class="fa-solid fa-key left-icon"></i><input type="password" id="rPass" class="input-field" placeholder="Set Password (6+ characters)" required></div>
     <div class="input-group"><i class="fa-solid fa-key left-icon"></i><input type="password" id="rPass2" class="input-field" placeholder="Confirm Password" required></div>
+    <label style="display:flex;align-items:flex-start;gap:8px;margin:6px 0 10px;color:#94a3b8;font-size:.9rem"><input type="checkbox" id="rTerms" style="width:18px;height:18px;margin-top:2px"><span>I am 18 or older and I agree to the <a data-go="termsPage" style="color:#67e8f9;text-decoration:underline">Terms of Use and Privacy Notice</a></span></label>
     <div class="err" id="rErr"></div>
     <button type="submit" class="btn-submit">Register</button>
     <div class="auth-footer" style="justify-content:flex-start"><a data-go="loginPage"><i class="fa-solid fa-angle-left"></i> Login</a></div>
   </form>
+</div></div>
+
+<!-- TERMS -->
+<div id="termsPage" class="view-page"><div class="auth-container" style="max-width:560px;text-align:left">
+  <button type="button" id="termsBack" class="btn-small grey" style="margin-bottom:12px">&larr; Back</button>
+  <h1 class="auth-title" style="font-size:1.6rem">Terms of Use and Privacy Notice</h1>
+  <div class="note" style="text-align:left">Version 1 &middot; last updated 10 November 2026</div>
+  <div class="card" id="termsOp"><div class="title">Who runs this app</div><p class="note" style="text-align:left">The details of the group that runs this app are shown here after you log in.</p></div>
+
+  <div class="sec">Terms of Use</div>
+  <details class="gd" open><summary>1. What this app is</summary><div class="gb"><p>AJX Savings Hub is a tool a savings group uses to record deposits, machines, daily commission, withdrawals and receipts.</p><p><b>It is not a bank.</b> Your money here is not insured by the Bank of Uganda Deposit Protection Fund, unless the group tells you otherwise in writing. Saving with a group carries risk.</p></div></details>
+  <details class="gd"><summary>2. Your account</summary><div class="gb"><p>You must be 18 or older. Give your real name and your own phone number, and keep them correct.</p><p>Keep your password and your mobile money PIN secret. Nobody from the group will ever ask you for them. You are responsible for what happens on your account.</p><p>One person should use one account. Accounts used to cheat can be closed.</p></div></details>
+  <details class="gd"><summary>3. Deposits and machines</summary><div class="gb"><p>A deposit is only counted after an admin confirms that the money arrived. Until then it shows as awaiting confirmation, and you can cancel it.</p><p><b>Send money only to the numbers shown inside this app.</b> Money sent anywhere else will not be counted.</p><p>Day 1 starts on the day your deposit is confirmed, even late at night. A new day starts at 12:00 am Uganda time. The lock ends at midnight at the end of the last day.</p><p>Once a deposit is confirmed it cannot be cancelled or withdrawn before its release date.</p></div></details>
+  <details class="gd"><summary>4. Daily commission</summary><div class="gb"><p>Each machine shows a daily commission set by the admin. It is the amount the group plans to pay you. It is <b>not</b> bank interest, and it depends on the group being able to pay.</p><p>The admin can change a machine's price or commission for new deposits at any time. A deposit that is already confirmed keeps the commission it was confirmed with.</p></div></details>
+  <details class="gd"><summary>5. Withdrawals</summary><div class="gb"><p>After the release date you can ask to withdraw in the app. The admin then pays your savings plus the commission you earned to the phone number on your account.</p><p>The payout time shown in the app is the time the admin aims for. Delays on the MTN or Airtel network, and any mobile money charges, follow those companies' own rules.</p></div></details>
+  <details class="gd"><summary>6. Records and receipts</summary><div class="gb"><p>Every confirmed deposit and payout is written in a permanent record with a reference number. Entries are not edited. A mistake is fixed with a new entry.</p><p>Keep your receipts and your mobile money messages. They are your proof.</p></div></details>
+  <details class="gd"><summary>7. Raffle</summary><div class="gb"><p>You earn one raffle chance for each confirmed deposit. The prize depends on the size of that deposit and the prize levels shown in the app. The group can change or stop the raffle at any time. Prizes are paid by an admin.</p></div></details>
+  <details class="gd"><summary>8. Fair use</summary><div class="gb"><p>Do not send fake payment messages, try to change amounts or days, use another person's account, or attack the app. We may close accounts and refuse payouts connected to cheating.</p></div></details>
+  <details class="gd"><summary>9. Risks and changes</summary><div class="gb"><p>The app may be slow or unavailable at times, for example when the free limits of the service are used up or your internet is weak.</p><p>We may change these terms. When we do, the version number changes and you will be asked to agree again before you deposit.</p></div></details>
+
+  <div class="sec">Privacy Notice</div>
+  <details class="gd"><summary>What we keep</summary><div class="gb"><p>Your name, phone number, your deposits, withdrawals, receipts and raffle plays, and the chat messages the admins post. Your password is kept by the sign-in service in a scrambled form that the group cannot read. Admins may also add a profile photo of themselves.</p></div></details>
+  <details class="gd"><summary>Why we keep it</summary><div class="gb"><p>To run your account, confirm money, pay you, make receipts, keep honest records, and protect the group from fraud.</p></div></details>
+  <details class="gd"><summary>Who can see it</summary><div class="gb"><p>You see your own records. Admins see members' names, phone numbers and money records, because they must confirm and pay. Raffle winners, with their names and prize amounts, are visible to all members.</p></div></details>
+  <details class="gd"><summary>Where it is stored</summary><div class="gb"><p>On Google's Firebase servers, which may be outside Uganda. Data is protected in transit, and the app only lets each person read what they are allowed to read. No system is perfectly safe.</p></div></details>
+  <details class="gd"><summary>How long we keep it</summary><div class="gb"><p>Money records are kept for as long as the group needs them for its accounts or the law. Other details are kept while your account is open.</p></div></details>
+  <details class="gd"><summary>Your rights</summary><div class="gb"><p>To the extent Uganda's Data Protection and Privacy Act allows, you can ask to see, correct or delete your personal details. Money records may have to be kept even if you close your account. Use the contact details under Who runs this app.</p></div></details>
 </div></div>
 
 <!-- PENDING -->
@@ -185,7 +254,9 @@ h2.t{text-align:center;margin:8px 0 14px}
       <small id="bPayWrap" style="display:none;margin:-4px 0 10px">Payout reaches you in <b class="cdp" id="bPay" data-t="0"></b></small>
       <small style="margin:-4px 0 10px">Next release in <b class="cd" id="bNext" data-t="0">-</b></small>
       <small style="margin:-4px 0 10px">Commission earned <b id="bEarn">0</b> &middot; Commission per day <b id="bDaily">0</b></small>
-      <div class="bal-btns"><button class="bal-dep" data-tab="tabDeposit"><i class="fa-solid fa-plus"></i> Deposit</button><button class="bal-wd" data-act="withdrawAll"><i class="fa-solid fa-hand-holding-dollar"></i> Withdraw</button></div></div>
+      <div class="bal-btns"><button class="bal-dep" data-act="quickDeposit"><i class="fa-solid fa-plus"></i> Deposit</button><button class="bal-wd" data-act="withdrawAll"><i class="fa-solid fa-hand-holding-dollar"></i> Withdraw</button></div></div>
+    <div id="homeHint" style="text-align:center;color:#cbd5e1;margin:0 0 14px;font-size:1rem"></div>
+    <details class="gd" id="homeDetails"><summary><i class="fa-solid fa-list-check"></i>See all my numbers</summary><div class="gb" style="padding-bottom:6px">
     <div class="hero-banner"><p>Your savings are held by the group. On the release date you receive <b>your savings plus the daily commission</b> shown on your machine.</p></div>
     <div class="grid-2">
       <div class="stat-card"><div class="stat-val" id="hSaved">0</div><div class="stat-label">Locked savings</div></div>
@@ -208,6 +279,7 @@ h2.t{text-align:center;margin:8px 0 14px}
       <div class="stat-card"><div class="stat-val" id="hNext" style="font-size:.95rem">-</div><div class="stat-label">Next release</div></div>
       <div class="stat-card"><div class="stat-val" id="hMembers">0</div><div class="stat-label">Members</div></div>
     </div>
+    </div></details>
     <div class="message-panel"><div class="message-header"><span class="message-title">Notices</span><span class="msg-more" data-tab="tabNotices" style="color:#67e8f9;text-decoration:underline;cursor:pointer;font-size:.9rem">More</span></div><div id="homeNotices"></div></div>
     <div class="message-panel"><div class="message-header"><span class="message-title">How to use the app</span><span class="msg-more" data-tab="tabGuide" style="color:#67e8f9;text-decoration:underline;cursor:pointer;font-size:.9rem">More</span></div><p style="color:#94a3b8;margin:8px 0 0;font-size:.95rem">Learn how to deposit, earn your daily commission and withdraw, step by step.</p></div>
   </div>
@@ -218,14 +290,14 @@ h2.t{text-align:center;margin:8px 0 14px}
     <p class="note" style="text-align:center">Tap any step to open it.</p>
     <details class="gd" open><summary><i class="fa-solid fa-user-plus"></i>1. Create your account</summary><div class="gb"><p>Tap <b>Register</b>, enter your name, your phone number and a password, then log in with the same phone number and password.</p><p>Tick <b>Keep me signed in on this phone</b> if it is your own phone. On a shared phone, leave it unticked.</p></div></details>
     <details class="gd"><summary><i class="fa-solid fa-house"></i>2. Understand your Home screen</summary><div class="gb"><p><b>Locked savings</b> is money that is counting its days.</p><p><b>Awaiting confirmation</b> is money you have asked to deposit that is not confirmed yet.</p><p><b>Ready to withdraw</b> is money whose days are finished.</p><p><b>Commission earned</b> is what you have earned so far, and <b>Commission per day</b> is what you earn each day.</p><p><b>Next release</b> shows when your next machine finishes.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-gears"></i>3. Choose a machine</summary><div class="gb"><p>Open <b>Plans</b> or <b>My, then Deposit</b>. Use the tabs at the top to filter by series (A to D) and by machine type.</p><p>Each machine shows its photo, the <b>price</b>, the <b>number of days</b> and the <b>daily commission</b>. A machine marked <b>Locked</b> cannot be bought right now.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-wallet"></i>4. Make a deposit</summary><div class="gb"><p><b>Step 1.</b> Tap <b>Deposit</b> on the machine and type the amount. It must be at least the minimum shown.</p><p><b>Step 2.</b> Choose <b>MTN</b> or <b>Airtel</b> and type the number you will pay from.</p><p><b>Step 3.</b> Send the money to the number shown on the screen. Use the <b>Copy</b> button so you do not make a mistake.</p><p><b>Step 4.</b> Tap <b>I have sent the money</b>. Your deposit now shows as awaiting confirmation.</p></div></details>
+    <details class="gd"><summary><i class="fa-solid fa-gears"></i>3. Choose a machine</summary><div class="gb"><p>Tap <b>Deposit</b> in the bottom bar. Use the tabs at the top to filter by series (A to D).</p><p>Each machine shows its photo, the <b>price</b>, the <b>number of days</b> and the <b>daily commission</b>. A machine marked <b>Locked</b> cannot be bought right now.</p></div></details>
+    <details class="gd"><summary><i class="fa-solid fa-wallet"></i>4. Make a deposit</summary><div class="gb"><p><b>Step 1.</b> Tap <b>Deposit</b> on the machine and type the amount. It must be at least the minimum shown.</p><p><b>Step 2.</b> Choose <b>MTN</b> or <b>Airtel</b> and type the number you will pay from.</p><p><b>Step 3.</b> Send the money to the number shown on the screen. Use the <b>Copy</b> button so you do not make a mistake.</p><p><b>Step 4.</b> Tap <b>I have sent the money</b> and type the <b>Transaction ID</b> from your MTN or Airtel payment message. Your deposit now shows as awaiting confirmation.</p></div></details>
     <details class="gd"><summary><i class="fa-solid fa-circle-check"></i>5. After your deposit is confirmed</summary><div class="gb"><p>Your money moves to <b>Locked savings</b>, and <b>Day 1</b> starts on the day it is confirmed, even if that is late at night.</p><p>A new day starts every midnight (Uganda time), and your commission grows each day.</p></div></details>
     <details class="gd"><summary><i class="fa-solid fa-clock-rotate-left"></i>6. Follow your progress in Records</summary><div class="gb"><p>Open <b>Records</b> to see every deposit. For each active machine you can see <b>Day 12 of 125</b>, a progress bar, the days left, the commission earned, the amount you will receive at the end, and a live countdown.</p></div></details>
     <details class="gd"><summary><i class="fa-solid fa-hand-holding-dollar"></i>7. Withdraw your money</summary><div class="gb"><p>When the countdown ends, your money becomes <b>Ready</b>. Tap <b>Withdraw</b> on the Home screen and confirm.</p><p>It then shows as <b>Payout pending</b> with a countdown to when the money reaches your phone. When it is paid, it moves to <b>Withdrawn so far</b>.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-dharmachakra"></i>8. Raffle, chat and notices</summary><div class="gb"><p>On the <b>Raffle</b> tab you earn <b>one chance for every confirmed deposit</b>. The prize depends on how big that deposit is, and the prize levels are listed there. Tap <b>Play my chance</b> and the wheel spins.</p><p>The <b>Chats</b> tab shows messages posted by the admin. You can read them there.</p><p><b>Notices</b> on the Home screen show important announcements.</p></div></details>
+    <details class="gd"><summary><i class="fa-solid fa-dharmachakra"></i>8. Raffle, chat and notices</summary><div class="gb"><p>On the <b>Raffle</b> tab you earn <b>one chance for every confirmed deposit</b>. The prize depends on how big that deposit is, and the prize levels are listed there. Tap <b>Play my chance</b> and the wheel spins.</p><p>Open <b>More</b>, then <b>Messages</b> to read what the admin posted.</p><p><b>Notices</b> on the Home screen show important announcements.</p></div></details>
     <details class="gd"><summary><i class="fa-solid fa-lock"></i>9. Keep your account safe</summary><div class="gb"><p>Never share your password or your mobile money PIN with anyone.</p><p>Only send money to the numbers shown inside this app.</p><p>Change your password any time at <b>My, then Password</b>, and always <b>Sign out</b> on a phone that is not yours.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-download"></i>10. Put the app on your phone</summary><div class="gb"><p>Open <b>My</b> and tap <b>Download App</b>, or open the browser menu (the three dots) and choose <b>Add to Home screen</b>. The app then opens like any other app on your phone.</p></div></details>
+    <details class="gd"><summary><i class="fa-solid fa-download"></i>10. Put the app on your phone</summary><div class="gb"><p>Open <b>My</b> and tap <b>Download App</b>, or open the browser menu (the three dots) and choose <b>Add to Home screen</b>. The app then opens like any other app on your phone.</p><p>On a weak signal, turn on <b>Data saver</b> in My, then Account. It stops the animation and hides machine photos.</p></div></details>
   </div>
   <div id="tabNotices" class="tab-content" style="display:none"><h2 class="t">Notices</h2><div id="noticeList"></div></div>
 
@@ -287,24 +359,35 @@ h2.t{text-align:center;margin:8px 0 14px}
   <div id="tabMy" class="tab-content" style="display:none">
     <div class="my-header-row"><div><div class="my-user-title" id="myName">-</div><div class="my-user-phone"><span id="myPhone"></span><span class="my-user-badge" id="myRole">Member</span></div></div><div class="my-avatar-ring"><i class="fa-solid fa-sun"></i></div></div>
     <div class="my-wallet-card"><div class="my-wallet-grid"><div><span class="my-wallet-label">Locked</span><span class="my-wallet-val" id="mLocked">0</span></div><div><span class="my-wallet-label">Ready</span><span class="my-wallet-val" id="mReady">0</span></div></div></div>
-    <div class="my-menu-box"><div class="my-menu-grid">
+    <div class="my-menu-box">
+      <div class="my-sec">Money</div><div class="my-menu-grid">
       <div class="my-menu-item" data-tab="tabDeposit"><div class="my-icon-btn"><i class="fa-solid fa-wallet"></i></div><span class="my-menu-label">Deposit</span></div>
-      <div class="my-menu-item" data-tab="tabRecords"><div class="my-icon-btn"><i class="fa-solid fa-hand-holding-dollar"></i></div><span class="my-menu-label">Withdraw</span></div>
-      <div class="my-menu-item" data-tab="tabRecords"><div class="my-icon-btn"><i class="fa-solid fa-credit-card"></i></div><span class="my-menu-label">Bill</span></div>
+      <div class="my-menu-item" data-act="withdrawAll"><div class="my-icon-btn"><i class="fa-solid fa-hand-holding-dollar"></i></div><span class="my-menu-label">Withdraw</span></div>
       <div class="my-menu-item" data-tab="tabLedger"><div class="my-icon-btn"><i class="fa-solid fa-receipt"></i></div><span class="my-menu-label">Receipts</span></div>
-      <div class="my-menu-item" data-tab="tabGuide"><div class="my-icon-btn"><i class="fa-solid fa-book-open"></i></div><span class="my-menu-label">Guide</span></div>
-      <div class="my-menu-item" data-tab="tabNotices"><div class="my-icon-btn"><i class="fa-regular fa-bell"></i></div><span class="my-menu-label">Notices</span></div>
-      <div class="my-menu-item" data-tab="tabChats"><div class="my-icon-btn"><i class="fa-solid fa-users"></i></div><span class="my-menu-label">Group</span></div>
+      </div>
+      <div class="my-sec">Community</div><div class="my-menu-grid">
+      <div class="my-menu-item" data-tab="tabNotices"><div class="my-icon-btn"><i class="fa-solid fa-bell"></i></div><span class="my-menu-label">Notices</span></div>
+      <div class="my-menu-item" data-tab="tabChats"><div class="my-icon-btn"><i class="fa-solid fa-comments"></i></div><span class="my-menu-label">Messages</span></div>
       <div class="my-menu-item" data-tab="tabRaffle"><div class="my-icon-btn"><i class="fa-solid fa-dharmachakra"></i></div><span class="my-menu-label">Raffle</span></div>
       <div class="my-menu-item" id="shareBtn"><div class="my-icon-btn"><i class="fa-solid fa-share-nodes"></i></div><span class="my-menu-label">Share</span></div>
-      <div class="my-menu-item" id="installBtn"><div class="my-icon-btn"><i class="fa-solid fa-download"></i></div><span class="my-menu-label">Download App</span></div>
-      <div class="my-menu-item" id="supportBtn"><div class="my-icon-btn"><i class="fa-solid fa-headset"></i></div><span class="my-menu-label">Admin</span></div>
-      <div class="my-menu-item adminOnly" data-act="setAvatar" style="display:none"><div class="my-icon-btn" style="background:#b45309"><i class="fa-solid fa-camera"></i></div><span class="my-menu-label">My photo</span></div>
+      </div>
+      <div class="my-sec">Help</div><div class="my-menu-grid">
+      <div class="my-menu-item" data-tab="tabGuide"><div class="my-icon-btn"><i class="fa-solid fa-book-open"></i></div><span class="my-menu-label">Guide</span></div>
+      <div class="my-menu-item" id="supportBtn"><div class="my-icon-btn"><i class="fa-solid fa-headset"></i></div><span class="my-menu-label">Support</span></div>
+      <div class="my-menu-item" data-go="termsPage"><div class="my-icon-btn"><i class="fa-solid fa-scale-balanced"></i></div><span class="my-menu-label">Terms</span></div>
+      </div>
+      <div class="my-sec">Account</div><div class="my-menu-grid">
+      <div class="my-menu-item" data-act="toggleLite"><div class="my-icon-btn"><i class="fa-solid fa-bolt"></i></div><span class="my-menu-label" id="liteLabel">Data saver</span></div>
       <div class="my-menu-item" data-act="changePw"><div class="my-icon-btn"><i class="fa-solid fa-key"></i></div><span class="my-menu-label">Password</span></div>
+      <div class="my-menu-item" id="installBtn"><div class="my-icon-btn"><i class="fa-solid fa-download"></i></div><span class="my-menu-label">Download App</span></div>
       <div class="my-menu-item" data-signout><div class="my-icon-btn"><i class="fa-solid fa-right-from-bracket"></i></div><span class="my-menu-label">Sign out</span></div>
-      <div class="my-menu-item adminOnly" data-tab="tabAdmin" style="display:none"><div class="my-icon-btn" style="background:#b45309"><i class="fa-solid fa-user-shield"></i></div><span class="my-menu-label">Admin panel</span></div>
-      <div class="my-menu-item adminOnly" data-tab="tabMachines" style="display:none"><div class="my-icon-btn" style="background:#b45309"><i class="fa-solid fa-gears"></i></div><span class="my-menu-label">Machines</span></div>
-    </div></div>
+      </div>
+      <div class="adminOnly" style="display:none"><div class="my-sec">Admin</div><div class="my-menu-grid">
+      <div class="my-menu-item" data-tab="tabAdmin"><div class="my-icon-btn" style="background:#b45309"><i class="fa-solid fa-user-shield"></i></div><span class="my-menu-label">Admin panel</span></div>
+      <div class="my-menu-item" data-tab="tabMachines"><div class="my-icon-btn" style="background:#b45309"><i class="fa-solid fa-gears"></i></div><span class="my-menu-label">Machines</span></div>
+      <div class="my-menu-item" data-act="setAvatar"><div class="my-icon-btn" style="background:#b45309"><i class="fa-solid fa-camera"></i></div><span class="my-menu-label">My photo</span></div>
+      </div></div>
+    </div>
   </div>
 
   <div id="tabMachines" class="tab-content" style="display:none">
@@ -316,32 +399,39 @@ h2.t{text-align:center;margin:8px 0 14px}
 
   <div id="tabAdmin" class="tab-content" style="display:none">
     <h2 class="t">Admin panel</h2>
+    <div class="series-bar" id="admTabs"><button type="button" class="series-chip on" data-ag="today" id="admToday">Today</button><button type="button" class="series-chip" data-ag="members">Members</button><button type="button" class="series-chip" data-ag="settings">Settings</button></div>
+    <div class="ag on" data-g="today">
     <div class="grid-2"><div class="stat-card"><div class="stat-val" id="aHeld">0</div><div class="stat-label">Held by group</div></div><div class="stat-card"><div class="stat-val" id="aOwed">0</div><div class="stat-label">Withdrawals due</div></div></div>
-    <div class="card"><div class="title">New member sign-up</div><p class="note" id="autoNote" style="text-align:left"></p><div class="series-bar" style="padding-bottom:0;margin:0"><button class="series-chip" id="modeAuto" data-act="setMode" data-id="auto">Auto register</button><button class="series-chip" id="modeWait" data-act="setMode" data-id="wait">Wait for my approval</button></div><div class="actions" style="margin-top:10px"><button class="btn-small grey" data-act="checkSetup">Check app setup</button></div><div class="note" data-ver style="text-align:left;font-size:.8rem"></div></div>
-    <div class="card"><div class="title">Withdrawal processing time</div><p class="note" style="text-align:left">How many hours after a member asks to withdraw before the money reaches them. Members see a countdown.</p><input class="input-field plain" id="wdHours" type="number" inputmode="numeric" placeholder="7"><div class="actions"><button class="btn-small" data-act="saveWdHours">Save hours</button></div></div>
-    <div class="card"><div class="title">Clean up</div><p class="note" style="text-align:left">Removes every cancelled deposit request from the app. It does not touch confirmed deposits, payouts or receipts.</p><div class="actions"><button class="btn-small red" data-act="clearCancelled">Delete cancelled requests</button></div></div>
-    <div class="card"><div class="title">Release dates</div><p class="note" style="text-align:left">Older deposits were counted in 24-hour blocks. Tap to make them follow the midnight rule: a day ends at 12:00 am, Uganda time.</p><div class="actions"><button class="btn-small" data-act="recalcRelease">Update release dates</button></div></div>
-    <div class="card"><div class="title">Support phone for members</div><p class="note" style="text-align:left">Members tap the Admin icon on My to call or WhatsApp this number.</p><input class="input-field plain" id="scPhone" type="tel" inputmode="numeric" placeholder="0772123456"><div class="actions"><button class="btn-small" data-act="saveSupport">Save</button></div></div>
     <div class="grid-2"><div class="stat-card"><div class="stat-val" id="aEarn">0</div><div class="stat-label">Commission earned (all)</div></div><div class="stat-card"><div class="stat-val" id="aDay">0</div><div class="stat-label">Commission per day (all)</div></div></div>
     <div class="sec">Password reset requests</div><div id="aResets"></div>
     <div class="sec">Members waiting for approval</div><div id="aPending"></div>
     <div class="sec">Deposits to confirm (money received?)</div><div id="aDeposits"></div>
     <div class="sec">Active deposits &amp; daily commission</div><div id="aActive"></div>
     <div class="sec">Withdrawals to pay out</div><div id="aWithdraws"></div>
-    <div class="sec">Plans</div><div id="aPlans"></div><button class="btn-small" id="addPlanBtn">+ Add plan</button>
-    <div class="sec">Payment numbers (where members send money)</div><div id="aNums"></div><button class="btn-small" id="addNumBtn">+ Add number</button>
+    <p class="note">Rule: confirm a deposit only after the money has really reached the group (cash or mobile money). Pay a withdrawal only on or after its release date.</p>
+    </div>
+    <div class="ag" data-g="members">
     <div class="sec">Post a notice</div><textarea id="noticeText" class="input-field plain" rows="3" placeholder="Write a notice for all members"></textarea><button class="btn-small" id="postNotice" style="margin-top:8px">Post notice</button>
     <div class="sec">All members</div><p class="note" style="text-align:left">Shows the 200 newest members. Use Find to open anyone else by phone number.</p><div style="display:flex;gap:8px;margin-bottom:10px"><input class="input-field plain" id="mFind" type="tel" inputmode="numeric" placeholder="0772123456" style="flex:1"><button class="btn-small" id="mFindBtn">Find</button></div><div id="aMembers"></div>
-    <p class="note">Rule: confirm a deposit only after the money has really reached the group (cash or mobile money). Pay a withdrawal only on or after its release date.</p>
+    </div>
+    <div class="ag" data-g="settings">
+    <div class="card"><div class="title">New member sign-up</div><p class="note" id="autoNote" style="text-align:left"></p><div class="series-bar" style="padding-bottom:0;margin:0"><button class="series-chip" id="modeAuto" data-act="setMode" data-id="auto">Auto register</button><button class="series-chip" id="modeWait" data-act="setMode" data-id="wait">Wait for my approval</button></div><div class="actions" style="margin-top:10px"><button class="btn-small grey" data-act="checkSetup">Check app setup</button></div><div class="note" data-ver style="text-align:left;font-size:.8rem"></div></div>
+    <div class="card"><div class="title">Withdrawal processing time</div><p class="note" style="text-align:left">How many hours after a member asks to withdraw before the money reaches them. Members see a countdown.</p><input class="input-field plain" id="wdHours" type="number" inputmode="numeric" placeholder="7"><div class="actions"><button class="btn-small" data-act="saveWdHours">Save hours</button></div></div>
+    <div class="card"><div class="title">Support phone for members</div><p class="note" style="text-align:left">Members tap the Admin icon on My to call or WhatsApp this number.</p><input class="input-field plain" id="scPhone" type="tel" inputmode="numeric" placeholder="0772123456"><div class="actions"><button class="btn-small" data-act="saveSupport">Save</button></div></div>
+    <div class="card"><div class="title">Terms details</div><p class="note" style="text-align:left">Shown to members on the Terms page. Fill in only true information.</p><input class="input-field plain" id="opName" placeholder="Group or business name" style="margin-bottom:8px"><input class="input-field plain" id="opStatus" placeholder="Registration, e.g. Registered as ... No. ... or Not registered yet" style="margin-bottom:8px"><input class="input-field plain" id="opContact" placeholder="Contact for questions, e.g. phone number"><div class="actions"><button class="btn-small" data-act="saveTermsInfo">Save</button></div></div>
+    <div class="sec">Payment numbers and merchant codes</div><div id="aNums"></div><button class="btn-small" id="addNumBtn">+ Add number or code</button>
+    <div class="sec">Plans</div><div id="aPlans"></div><button class="btn-small" id="addPlanBtn">+ Add plan</button>
+    <div class="sec">Activity log (latest 30)</div><div id="aLog"></div>
+    <div class="card"><div class="title">Release dates</div><p class="note" style="text-align:left">Older deposits were counted in 24-hour blocks. Tap to make them follow the midnight rule: a day ends at 12:00 am, Uganda time.</p><div class="actions"><button class="btn-small" data-act="recalcRelease">Update release dates</button></div></div>
+    <div class="card"><div class="title">Clean up</div><p class="note" style="text-align:left">Removes every cancelled deposit request from the app. It does not touch confirmed deposits, payouts or receipts.</p><div class="actions"><button class="btn-small red" data-act="clearCancelled">Delete cancelled requests</button></div></div>
+    </div>
   </div>
 
   <div class="navbar">
-    <div class="nav-item active" data-tab="tabHome"><i class="fa-solid fa-database"></i><span>Home</span></div>
-    <div class="nav-item" data-tab="tabRaffle"><i class="fa-solid fa-border-all"></i><span>Raffle</span></div>
-    <div class="nav-item" data-tab="tabChats"><i class="fa-regular fa-comments"></i><span>Chats</span></div>
-    <div class="nav-item" data-tab="tabPlans"><i class="fa-solid fa-piggy-bank"></i><span>Plans</span></div>
+    <div class="nav-item active" data-tab="tabHome"><i class="fa-solid fa-house"></i><span>Home</span></div>
+    <div class="nav-item" data-tab="tabDeposit"><i class="fa-solid fa-wallet"></i><span>Deposit</span></div>
     <div class="nav-item" data-tab="tabRecords"><i class="fa-solid fa-clock-rotate-left"></i><span>Records</span></div>
-    <div class="nav-item" data-tab="tabMy"><i class="fa-regular fa-user"></i><span>My</span></div>
+    <div class="nav-item" data-tab="tabMy"><i class="fa-solid fa-border-all"></i><span>More</span></div>
   </div>
 </div>
 </div>
@@ -352,7 +442,7 @@ h2.t{text-align:center;margin:8px 0 14px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { initializeAuth, inMemoryPersistence, browserLocalPersistence, setPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, limit, serverTimestamp, Timestamp, getDoc, getDocs, getCountFromServer, getAggregateFromServer, count as fsCount, sum as fsSum, runTransaction, writeBatch, initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc as fsSetDoc, addDoc, updateDoc as fsUpdateDoc, deleteDoc as fsDeleteDoc, onSnapshot, query, where, orderBy, limit, serverTimestamp, Timestamp, getDoc, getDocs, getCountFromServer, getAggregateFromServer, count as fsCount, sum as fsSum, runTransaction, writeBatch, initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 // ====== PASTE YOUR NEW FIREBASE PROJECT CONFIG HERE ======
 const firebaseConfig = {
@@ -368,11 +458,30 @@ const MAIL_DOMAIN = "@ajx-savings.app";
 
 const app = initializeApp(firebaseConfig);
 const auth = initializeAuth(app, { persistence: browserLocalPersistence }); // stays signed in only if "Keep me signed in" was ticked
+// every sensitive admin write is also written to the activity log
+async function logWrite(op, ref, data) {
+  try {
+    if (!isAdmin || !me) return;
+    const path = (ref && ref.path) || "";
+    if (path === "settings/counter" || path === "settings/avatars") return;
+    if (!["users/", "plans/", "settings/", "notices/"].some(x => path.startsWith(x)) && !(op === "delete" && path.startsWith("savings/"))) return;
+    const d = data ? JSON.stringify(data, (k, v) => k === "image" ? "[photo]" : v).slice(0, 170) : "";
+    await addDoc(collection(db, "auditLog"), { type: op, detail: (path + " " + d).slice(0, 200), by: myUid, byName: me.name, at: serverTimestamp() });
+  } catch (e) { }
+}
+async function audit(type, detail) { try { await addDoc(collection(db, "auditLog"), { type, detail: String(detail).slice(0, 200), by: myUid, byName: me.name, at: serverTimestamp() }); } catch (e) { } }
+async function updateDoc(ref, data) { const r = await fsUpdateDoc(ref, data); logWrite("update", ref, data); return r; }
+async function deleteDoc(ref) { const r = await fsDeleteDoc(ref); logWrite("delete", ref); return r; }
+async function setDoc(ref, data, opts) { const r = await fsSetDoc(ref, data, opts); logWrite("set", ref, data); return r; }
 let db;
 try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); } // saved copy on the phone = faster opening
 catch (e) { db = getFirestore(app); }
 // Mobile money: set to true AFTER you deploy the functions folder (see DEPLOY-PAYMENTS.md)
-const PAYMENTS_ON = false;
+const PAYMENTS_ON = false;      // true only after the server functions are deployed (full automatic payments)
+const FLW_PUBLIC_KEY = "";      // paste your Flutterwave PUBLIC key here to switch on Online Deposit (no server needed)
+const ONLINE = () => PAYMENTS_ON || !!FLW_PUBLIC_KEY;
+const MAX_DEPOSIT = 5000000;
+let manualNext = false;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = n => CURRENCY + " " + Math.round(Number(n) || 0).toLocaleString("en-US");
@@ -388,12 +497,15 @@ function resetIdle() {
   if (!keep) idleT = setTimeout(() => { if (me) signOut(auth); }, 15 * 60 * 1000);
 }
 ["click", "touchstart", "keydown", "scroll"].forEach(ev => addEventListener(ev, resetIdle, { passive: true }));
-const APP_VERSION = "2026-11-09 b";
+const APP_VERSION = "2026-11-30 c";
 document.querySelectorAll("[data-ver]").forEach(e => { e.textContent = "Version " + APP_VERSION; });
 const authMsg = e => ({ "auth/invalid-credential": "Wrong phone number or password.", "auth/user-not-found": "No account with this phone number.", "auth/wrong-password": "Wrong password.", "auth/email-already-in-use": "This phone number is already registered. Try logging in.", "auth/weak-password": "Password must be at least 6 characters.", "auth/invalid-email": "Enter a valid phone number.", "auth/network-request-failed": "No internet connection.", "auth/too-many-requests": "Too many tries. Wait a few minutes." }[e.code] || e.message);
 
 let me = null, myUid = null, isAdmin = false;
-let myPlays = [], prizes = [];
+let lite = false;
+try { const sv = localStorage.getItem("ajx_lite"), c = navigator.connection; lite = sv === null ? !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) : sv === "1"; } catch (e) { }
+let auditRows = [], myPlays = [], prizes = [], termsFrom = "loginPage", gateShown = false;
+const TERMS_VERSION = "1";
 let ledger = [], payNums = {}, general = {}, avatars = {}, raffleCfg = {};
 let uRecent = [], uPending = [], uFound = [], memberCount = null, ledgerTotals = null;
 let resets = [], mySavings = [], allSavings = [], plans = [], users = [], notices = [], messages = [], draws = [];
@@ -408,7 +520,7 @@ let curTab = "tabHome";
 function openTab(id, noPush) {
   document.querySelectorAll(".tab-content").forEach(t => t.style.display = "none");
   $(id).style.display = "block";
-  document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.tab === id || (n.dataset.tab === "tabMy" && (id === "tabAdmin" || id === "tabMachines"))));
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.tab === id || (n.dataset.tab === "tabMy" && !["tabHome", "tabDeposit", "tabRecords"].includes(id))));
   window.scrollTo(0, 0);
   if (id === "tabChats") scrollChat();
   if (id === "tabLedger" && isAdmin) loadLedgerTotals();
@@ -422,6 +534,8 @@ window.addEventListener("popstate", e => {
   openTab(e.state && e.state.tab && $(e.state.tab) ? e.state.tab : "tabHome", true);
 });
 $("lgQ").addEventListener("input", renderLedger);
+$("admTabs").addEventListener("click", e => { const b = e.target.closest("[data-ag]"); if (!b) return; document.querySelectorAll("#admTabs .series-chip").forEach(c => c.classList.toggle("on", c === b)); document.querySelectorAll(".ag").forEach(g => g.classList.toggle("on", g.dataset.g === b.dataset.ag)); });
+$("termsBack").addEventListener("click", () => show(termsFrom || "loginPage"));
 $("mFindBtn").addEventListener("click", async () => {
   let n = $("mFind").value.replace(/\D/g, ""); if (n.startsWith("0")) n = "256" + n.slice(1);
   if (!/^256\d{9}$/.test(n)) return alert("Enter a valid number, e.g. 0772123456");
@@ -436,8 +550,8 @@ document.addEventListener("click", async e => {
   const t = e.target.closest("[data-tab],[data-go],[data-eye],[data-signout],[data-act]");
   if (!t) return;
   if (t.dataset.tab) return openTab(t.dataset.tab);
-  if (t.dataset.go) return show(t.dataset.go);
-  if (t.dataset.eye) { const f = $(t.dataset.eye); f.type = f.type === "password" ? "text" : "password"; return; }
+  if (t.dataset.go) { e.preventDefault(); if (t.dataset.go === "termsPage") { const cur = document.querySelector(".view-page.active"); termsFrom = cur && cur.id !== "termsPage" ? cur.id : termsFrom; window.scrollTo(0, 0); } return show(t.dataset.go); }
+  if (t.dataset.eye) { const f = $(t.dataset.eye); f.type = f.type === "password" ? "text" : "password"; t.classList.toggle("fa-eye"); t.classList.toggle("fa-eye-slash"); return; }
   if (t.hasAttribute("data-signout")) { await signOut(auth); return; }
   if (t.dataset.act) await action(t.dataset.act, t.dataset.id, t);
 });
@@ -461,8 +575,9 @@ $("regForm").addEventListener("submit", async e => {
   const name = $("rName").value.trim().replace(/\s+/g, " "), phone = normPhone($("rPhone").value), p1 = $("rPass").value;
   if (name.split(" ").length < 2 || name.split(" ").some(w => w.length < 2)) return $("rErr").textContent = "Enter your full name: at least two names (e.g. Dickson Mukasa).";
   if (phone.length < 9) return $("rErr").textContent = "Enter a valid phone number.";
-  if (p1.length < 6) return $("rErr").textContent = "Password must be at least 6 characters.";
+  if (p1.length < 8) return $("rErr").textContent = "Password must be at least 8 characters.";
   if (p1 !== $("rPass2").value) return $("rErr").textContent = "Passwords do not match.";
+  if (!$("rTerms").checked) return $("rErr").textContent = "Please tick the box to confirm you are 18 or older and agree to the Terms of Use and Privacy Notice.";
   registering = true;
   try {
     let cred;
@@ -478,7 +593,7 @@ $("regForm").addEventListener("submit", async e => {
     if (ex && ex.exists()) { await signOut(auth); registering = false; show("loginPage"); $("lPhone").value = phone; $("lErr").textContent = "This phone number is already registered. Please log in."; return; }
     let auto = false;
     try { const g = await getDoc(doc(db, "settings", "general")); auto = g.exists() && g.data().autoApprove === true; } catch (e) { }
-    await setDoc(ref, { name, phone, role: "member", status: auto ? "approved" : "pending", createdAt: serverTimestamp() });
+    await setDoc(ref, { name, phone, role: "member", status: auto ? "approved" : "pending", acceptedTerms: TERMS_VERSION, acceptedAt: serverTimestamp(), createdAt: serverTimestamp() });
     if (auto) {
       try { localStorage.setItem("ajx_keep", "0"); } catch (e) { }
       sessionLogin = true; registering = false; $("regForm").reset();
@@ -526,9 +641,17 @@ function enterUser(user) {
     isAdmin = me.role === "admin" && me.status === "approved";
     if (me.status !== "approved") return show("pendingPage");
     startApp();
+    if (me.acceptedTerms !== TERMS_VERSION && !gateShown) { gateShown = true; setTimeout(showTermsGate, 1500); }
   }, () => show("pendingPage")));
 }
 
+const termsOk = () => !!me && me.acceptedTerms === TERMS_VERSION;
+function showTermsGate() {
+  if (!me || termsOk()) return;
+  modal(`<h3>Terms of Use and Privacy</h3><p class="note" style="text-align:left">Please read and agree to our Terms of Use and Privacy Notice (version ${TERMS_VERSION}) before you deposit.</p><button class="btn-small grey" id="tgRead" style="width:100%;padding:12px;margin-bottom:10px">Read them</button><button class="btn-submit" id="mGo">I am 18 or older and I agree</button>`);
+  $("tgRead").onclick = () => { closeModal(); const cur = document.querySelector(".view-page.active"); termsFrom = cur ? cur.id : "dashContainer"; show("termsPage"); window.scrollTo(0, 0); };
+  $("mGo").onclick = async () => { $("mGo").disabled = true; try { await updateDoc(doc(db, "users", myUid), { acceptedTerms: TERMS_VERSION, acceptedAt: serverTimestamp() }); closeModal(); } catch (e) { $("mGo").disabled = false; alert("Could not save. Check your internet and try again."); } };
+}
 function dbErr(err) {
   const code = (err && err.code) || "";
   const msg = code === "resource-exhausted" ? "The app has reached its free daily limit on the server. It works again around 10 or 11 am Uganda time, or when the admin upgrades the plan." : code === "unavailable" ? "No connection to the server right now. Check your internet." : "";
@@ -566,6 +689,7 @@ function startApp() {
   unsubs.push(onSnapshot(query(collection(db, "messages"), orderBy("at", "desc"), limit(30)), s => { messages = s.docs.map(d => ({ id: d.id, ...d.data() })).reverse(); renderChat(); }, dbErr));
   unsubs.push(onSnapshot(query(collection(db, "raffleSpins"), where("uid", "==", myUid), limit(200)), s => { myPlays = s.docs.map(d => ({ id: d.id, ...d.data() })); renderRaffle(); }, dbErr));
   unsubs.push(onSnapshot(query(collection(db, "raffleSpins"), orderBy("at", "desc"), limit(10)), s => { draws = s.docs.map(d => ({ id: d.id, winnerName: d.data().name, ...d.data() })); renderDraws(); }, dbErr));
+  if (isAdmin) unsubs.push(onSnapshot(query(collection(db, "auditLog"), orderBy("at", "desc"), limit(30)), s => { auditRows = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); }, dbErr));
   if (isAdmin) unsubs.push(onSnapshot(query(collection(db, "raffleSpins"), where("paid", "==", false), limit(100)), s => { prizes = s.docs.map(d => ({ id: d.id, ...d.data() })); renderRaffle(); }, dbErr));
   if (isAdmin) unsubs.push(onSnapshot(query(collection(db, "resetRequests"), limit(50)), s => { resets = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.at) - ms(a.at)); renderAll(); }, dbErr));
   if (isAdmin) {
@@ -586,10 +710,19 @@ async function syncClock() { try { const t0 = Date.now(), r = await fetch(locati
 syncClock(); setInterval(syncClock, 600000);
 const cdText = t => { const d = t - now(); if (d <= 0) return "Ready"; const z = n => String(n).padStart(2, "0"); return `${Math.floor(d / 864e5)}d ${z(Math.floor(d % 864e5 / 36e5))}:${z(Math.floor(d % 36e5 / 6e4))}:${z(Math.floor(d % 6e4 / 1e3))}`; };
 setInterval(() => document.querySelectorAll(".cd").forEach(e => { e.textContent = cdText(Number(e.dataset.t)); }), 1000);
-const machImg = (p, sm) => `<div class="mwrap">${p.image ? `<img class="mimg ${sm ? "sm" : ""}" src="${p.image}" alt="" loading="lazy" decoding="async">` : `<div class="mimg ${sm ? "sm" : ""}" style="display:flex;align-items:center;justify-content:center;color:#475569;font-size:2.2rem"><i class="fa-solid fa-gears"></i></div>`}<span class="mprice">${fmt(p.minAmount)}</span><span class="mprice mdur">${p.lockDays} days</span>${p.dailyAmount ? `<span class="mprice" style="bottom:auto;top:10px;background:rgba(5,150,105,.92)">+${fmt(p.dailyAmount)} / day</span>` : ""}${p.locked ? `<div class="mlock"><i class="fa-solid fa-lock"></i> Locked</div>` : ""}</div>`;
+const machImg = (p, sm) => `<div class="mwrap">${p.image && !lite ? `<img class="mimg ${sm ? "sm" : ""}" src="${p.image}" alt="" loading="lazy" decoding="async">` : `<div class="mimg ${sm ? "sm" : ""}" style="display:flex;align-items:center;justify-content:center;color:#475569;font-size:2.2rem"><i class="fa-solid fa-gears"></i></div>`}<span class="mprice">${fmt(p.minAmount)}</span><span class="mprice mdur">${p.lockDays} days</span>${p.dailyAmount ? `<span class="mprice" style="bottom:auto;top:10px;background:rgba(5,150,105,.92)">+${fmt(p.dailyAmount)} / day</span>` : ""}${p.locked ? `<div class="mlock"><i class="fa-solid fa-lock"></i> Locked</div>` : ""}</div>`;
 const startOf = s => ms(s.activatedAt) || (ms(s.releaseAt) - Number(s.lockDays) * 864e5);
 const dayOf = s => Math.min(Number(s.lockDays), Math.max(1, Math.floor((dayStart(now()) - dayStart(startOf(s))) / 864e5) + 1));
-const payToList = prov => { const list = payNums[prov === "AIRTEL" ? "airtel" : "mtn"] || []; return list.length ? list.map(n => `<div class="dep-card" style="padding:10px"><div class="dep-info"><div class="n">+${esc(n.number)}</div><div class="m">${esc(n.name || "")}</div></div><button type="button" class="btn-small" data-copy="${esc(n.number)}">Copy</button></div>`).join("") : `<div class="note" style="text-align:left">The admin has not added a ${prov === "AIRTEL" ? "Airtel" : "MTN"} number yet. Please ask the admin for the number.</div>`; };
+const payToList = prov => {
+  const P = prov === "AIRTEL" ? "AIRTEL" : "MTN", list = payNums[P === "AIRTEL" ? "airtel" : "mtn"] || [];
+  const row = n => n.kind === "merchant"
+    ? `<div class="dep-card" style="padding:10px"><div class="dep-info"><div class="n">Merchant code ${esc(n.number)}</div><div class="m">${esc(n.name || "")}</div></div><button type="button" class="btn-small" data-copy="${esc(n.number)}">Copy</button></div>`
+    : `<div class="dep-card" style="padding:10px"><div class="dep-info"><div class="n">+${esc(n.number)}</div><div class="m">${esc(n.name || "")}</div></div><button type="button" class="btn-small" data-copy="${esc(n.number)}">Copy</button></div>`;
+  const steps = [];
+  if (list.some(n => n.kind === "merchant")) steps.push(P === "MTN" ? "To pay the merchant code: dial *165#, choose MoMo Pay, enter the merchant code, the amount and your PIN." : "To pay the merchant code: dial *185*9#, enter the merchant code, the amount and your PIN.");
+  if (list.some(n => n.kind !== "merchant")) steps.push("To send to the number: dial " + (P === "MTN" ? "*165#" : "*185#") + ", choose Send Money, enter the number, the amount and your PIN.");
+  return (list.length ? list.map(row).join("") : `<div class="note" style="text-align:left">The admin has not added ${P === "AIRTEL" ? "an Airtel" : "an MTN"} number or merchant code yet. Please ask the admin.</div>`) + (steps.length ? `<div class="note" style="text-align:left;font-size:.85rem">${steps.join("<br>")}</div>` : "") + `<div class="note" style="text-align:left;font-size:.8rem">${payNums.updatedAt ? "Updated " + dd(payNums.updatedAt) + ". " : ""}Only pay the numbers and codes shown inside this app. Nobody will ever ask for your PIN.</div>`;
+};
 document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b && navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; }); });
 const wdHours = () => Number(general.withdrawHours || 0);
 const dueOf = s => ms(s.withdrawRequestedAt) ? ms(s.withdrawRequestedAt) + wdHours() * 36e5 : 0;
@@ -601,7 +734,7 @@ async function nextRef() {
 }
 const receiptLines = e => {
   const L = [["Reference", e.ref], ["Date", dt(e.createdAt)], ["Member", e.name], ["Phone", "+" + e.phone], ["Machine", e.planName || "-"]];
-  if (e.type === "deposit") L.push(["Amount received", fmt(e.amount)], ["Paid by", (e.provider === "AIRTEL" ? "Airtel Money" : "MTN MoMo") + (e.payerPhone ? " +" + e.payerPhone : "")], ["Lock period", e.lockDays + " days"], ["Daily commission", fmt(e.dailyAmount || 0)], ["First day", eatDate(e.startDay)], ["Last day", eatDate(e.lastDay)]);
+  if (e.type === "deposit") L.push(["Amount received", fmt(e.amount)], ["Paid by", (e.provider === "AIRTEL" ? "Airtel Money" : "MTN MoMo") + (e.payerPhone ? " +" + e.payerPhone : "")], ...(e.txId ? [["Transaction ID", e.txId]] : []), ["Lock period", e.lockDays + " days"], ["Daily commission", fmt(e.dailyAmount || 0)], ["First day", eatDate(e.startDay)], ["Last day", eatDate(e.lastDay)]);
   else if (e.type === "prize") L.push(["Raffle prize", fmt(e.amount)], ["Total paid", fmt(e.total)]);
   else L.push(["Savings returned", fmt(e.amount)], ["Commission", fmt(e.commission || 0)], ["Total paid", fmt(e.total)]);
   L.push(["Confirmed by", e.byName || "Admin"]);
@@ -649,7 +782,7 @@ function renderLedger() {
   $("lgList").innerHTML = list.map(x => `<div class="card"><div class="title">${esc(x.ref)} <span class="tag ${x.type === "deposit" ? "active" : "ready"}">${x.type === "deposit" ? "Deposit" : x.type === "prize" ? "Prize" : "Payout"}</span></div><div class="row"><span>Date</span><span>${dt(x.createdAt)}</span></div>${isAdmin ? `<div class="row"><span>Member</span><span>${esc(x.name)}</span></div>` : ""}<div class="row"><span>Machine</span><span>${esc(x.planName || "-")}</span></div><div class="row"><span>${x.type === "deposit" ? "Amount" : "Total paid"}</span><span style="font-weight:800">${fmt(x.type === "deposit" ? x.amount : x.total)}</span></div><div class="actions"><button class="btn-small" data-act="viewReceipt" data-id="${x.id}">View receipt</button></div></div>`).join("") || `<div class="empty">No receipts yet. They appear here after a deposit is confirmed or a payout is made.</div>`;
 }
 const FLOW = ["Request", "Sent", "Active", "Ready", "Payout", "Paid"];
-const flowStep = s => s.status === "cancelled" ? -1 : s.status === "paid" ? 5 : s.status === "withdraw_requested" ? 4 : s.status === "active" ? (isReady(s) ? 3 : 2) : s.sentAt ? 1 : 0;
+const flowStep = s => s.status === "cancelled" || s.status === "rejected" ? -1 : s.status === "paid" ? 5 : s.status === "withdraw_requested" ? 4 : s.status === "active" ? (isReady(s) ? 3 : 2) : s.sentAt ? 1 : 0;
 const FLOW_NOTE = ["Send the money to the number shown, then tap I have sent the money.", "Waiting for the admin to confirm your money.", "Your days are counting. Withdraw opens on the release date.", "Ready. Tap Withdraw on the Home screen.", "Withdrawal requested. The admin will pay your phone.", "Paid out. Thank you."];
 const flowHtml = s => { const c = flowStep(s); if (c < 0) return ""; return `<div class="flow">${FLOW.map((n, i) => `<div class="${i < c || (c === 5 && i === 5) ? "done" : i === c ? "cur" : ""}"><i>${i < c || (c === 5 && i === 5) ? "✓" : i + 1}</i>${n}</div>`).join("")}</div><div class="note" style="text-align:left;margin:0 0 8px">${FLOW_NOTE[c]}</div>`; };
 const earnOf = s => { const d = Number(s.dailyAmount || 0); return d && ["active", "withdraw_requested", "paid"].includes(s.status) ? d * dayOf(s) : 0; };
@@ -675,13 +808,13 @@ setInterval(updateEarn, 1000);
 const isReady = s => s.status === "active" && ms(s.releaseAt) && ms(s.releaseAt) <= now();
 const sum = (arr, f) => arr.filter(f).reduce((a, s) => a + (Number(s.amount) || 0), 0);
 function stateOf(s) { return isReady(s) ? "ready" : s.status; }
-function stateText(s) { return ({ awaiting: "Awaiting confirmation", active: "Locked", ready: "Ready to withdraw", withdraw_requested: "Withdrawal requested", paid: "Paid out", cancelled: "Cancelled" })[stateOf(s)] || s.status; }
+function stateText(s) { return ({ awaiting: "Awaiting confirmation", active: "Locked", ready: "Ready to withdraw", withdraw_requested: "Withdrawal requested", paid: "Paid out", cancelled: "Cancelled", rejected: "Rejected" })[stateOf(s)] || s.status; }
 
 // ---------- render ----------
 let _raf = 0;
 function renderAll() { if (_raf) return; _raf = requestAnimationFrame(() => { _raf = 0; renderAllNow(); }); }
-const adminNumCards = () => ["mtn", "airtel"].flatMap(net => (payNums[net] || []).map((n, i) => `<div class="card"><div class="title">${net === "mtn" ? "MTN" : "Airtel"} <span class="tag">+${esc(n.number)}</span></div><div class="row"><span>${esc(n.name || "")}</span><span></span></div><div class="actions"><button class="btn-small red" data-act="delNum" data-id="${net}:${i}">Delete</button></div></div>`)).join("") || `<div class="empty">No numbers yet. Add the MTN and Airtel numbers members should pay to.</div>`;
-const adminPlanCards = () => plans.map(p => `<div class="card">${machImg(p, true)}<div class="title">${esc(p.name)} ${tags(p)} <span class="tag ${p.active !== false ? "active" : ""}">${p.active !== false ? "On" : "Off"}</span></div><div class="row"><span>${p.lockDays} days</span><span>min ${fmt(p.minAmount)}</span></div><div class="actions"><button class="btn-small" data-act="editPlan" data-id="${p.id}">Edit</button><button class="btn-small" data-act="planPhoto" data-id="${p.id}">${p.image ? "Change photo" : "Add photo"}</button><button class="btn-small grey" data-act="lockPlan" data-id="${p.id}">${p.locked ? "Unlock" : "Lock"}</button><button class="btn-small grey" data-act="togglePlan" data-id="${p.id}">${p.active !== false ? "Hide" : "Show"}</button><button class="btn-small red" data-act="delPlan" data-id="${p.id}">Delete</button></div></div>`).join("") || `<div class="empty">No plans yet. Add the first one.</div>`;
+const adminNumCards = () => ["mtn", "airtel"].flatMap(net => (payNums[net] || []).map((n, i) => `<div class="card"><div class="title">${net === "mtn" ? "MTN" : "Airtel"} <span class="tag">${n.kind === "merchant" ? "Code " + esc(n.number) : "+" + esc(n.number)}</span></div><div class="row"><span>${esc(n.name || "")}</span><span></span></div><div class="actions"><button class="btn-small red" data-act="delNum" data-id="${net}:${i}">Delete</button></div></div>`)).join("") || `<div class="empty">Nothing yet. Add the MTN and Airtel numbers or merchant codes members should pay to.</div>`;
+const adminPlanCards = () => plans.map(p => `<div class="card">${machImg(p, true)}<div class="title">${esc(p.name)} ${tags(p)} <span class="tag ${p.active !== false ? "active" : ""}">${p.active !== false ? "On" : "Off"}</span></div><div class="row"><span>${p.lockDays} days</span><span>min ${fmt(p.minAmount)}</span></div><div class="actions"><button class="btn-small" data-act="editPlan" data-id="${p.id}">Edit</button><button class="btn-small" data-act="planPhoto" data-id="${p.id}">${p.image && !lite ? "Change photo" : "Add photo"}</button><button class="btn-small grey" data-act="lockPlan" data-id="${p.id}">${p.locked ? "Unlock" : "Lock"}</button><button class="btn-small grey" data-act="togglePlan" data-id="${p.id}">${p.active !== false ? "Hide" : "Show"}</button><button class="btn-small red" data-act="delPlan" data-id="${p.id}">Delete</button></div></div>`).join("") || `<div class="empty">No plans yet. Add the first one.</div>`;
 function renderAllNow() {
   if (!me) return;
   setTimeout(updateEarn, 0);
@@ -689,7 +822,7 @@ function renderAllNow() {
   const bL = sum(mySavings, s => s.status === "active" && !isReady(s)), bR = sum(mySavings, isReady), bP = sum(mySavings, s => s.status === "withdraw_requested");
   { const dues = mySavings.filter(x => x.status === "withdraw_requested" && dueOf(x)).map(dueOf).sort((a, b) => a - b);
     $("bPayWrap").style.display = wdHours() > 0 && dues.length ? "block" : "none"; if (dues.length) { $("bPay").dataset.t = dues[0]; $("bPay").textContent = cdpText(dues[0]); } }
-  $("bLocked").textContent = fmt(bL); $("bReady").textContent = fmt(bR); $("bPend").textContent = fmt(bP); $("bTotal").textContent = fmt(bL + bR + bP); $("hPend").textContent = fmt(bP); $("hTotal").textContent = fmt(bL + bR + bP);
+  $("bLocked").textContent = fmt(bL); $("bReady").textContent = fmt(bR); $("bPend").textContent = fmt(bP); $("bTotal").textContent = fmt(bL + bR + bP); $("hPend").textContent = fmt(bP); { const aw = sum(mySavings, s => s.status === "awaiting"); $("homeHint").textContent = bR > 0 ? "You have " + fmt(bR) + " ready to withdraw. Tap Withdraw." : bP > 0 ? "Your payout of " + fmt(bP) + " is on the way." : aw > 0 ? "Waiting for the admin to confirm your deposit of " + fmt(aw) + "." : bL > 0 ? "Your savings are growing every day." : "Welcome! Tap Deposit to choose your first machine."; } $("hTotal").textContent = fmt(bL + bR + bP);
   $("hReady").textContent = fmt(sum(mySavings, isReady));
   $("hAwait").textContent = fmt(sum(mySavings, s => s.status === "awaiting"));
   $("hPaid").textContent = fmt(sum(mySavings, s => s.status === "paid"));
@@ -705,6 +838,7 @@ function renderAllNow() {
   $("noticeList").innerHTML = notices.map(n => `<div class="card">${esc(n.text)}<div class="row" style="margin-top:6px"><span>${dt(n.at)}</span>${isAdmin ? `<span><a style="color:#fca5a5;cursor:pointer" data-act="delNotice" data-id="${n.id}">Delete</a></span>` : ""}</div></div>`).join("") || `<div class="empty">No notices yet</div>`;
   if (curTab === "tabPlans" || curTab === "tabDeposit") renderPlans();
   if (curTab === "tabRecords") renderRecords();
+  if (me) renderTermsOp();
   if (curTab === "tabLedger") renderLedger();
   if (curTab === "tabRaffle") renderRaffle();
   if (isAdmin && (curTab === "tabAdmin" || curTab === "tabMachines")) renderAdmin();
@@ -757,7 +891,7 @@ function pickImage() {
 function renderPlans() {
   renderDeposit();
   $("seriesBar").innerHTML = SERIES.map(x => `<button class="series-chip ${x === seriesFilter ? "on" : ""}" data-series="${x}">${x}</button>`).join("");
-  $("machBar").innerHTML = machChips();
+  $("machBar").innerHTML = "";
   const act = plans.filter(planMatch);
   $("planList").innerHTML = act.map(p => `<div class="card">${machImg(p)}<div class="title">${esc(p.name)} ${tags(p)}</div>
     <div class="row"><span>Lock period</span><span>${p.lockDays} days</span></div>
@@ -773,9 +907,9 @@ $("depMach").addEventListener("click", onSeries);
 function renderDeposit() {
   const chips = SERIES.map(x => `<button class="series-chip ${x === seriesFilter ? "on" : ""}" data-series="${x}">${x}</button>`).join("");
   $("depBar").innerHTML = chips;
-  $("depMach").innerHTML = machChips();
+  $("depMach").innerHTML = "";
   const list = plans.filter(planMatch);
-  $("depList").innerHTML = list.map(p => `<div class="dep-card">${p.image ? `<img class="dep-img" src="${p.image}" alt="">` : `<div class="dep-ico"><i class="fa-solid fa-piggy-bank"></i></div>`}<div class="dep-info"><div class="n">${esc(p.name)} ${tags(p)}</div><div class="m">Lock ${p.lockDays} days &middot; Min ${fmt(p.minAmount)}${p.dailyAmount ? " &middot; +" + fmt(p.dailyAmount) + "/day" : ""}</div></div>${p.locked ? `<button class="btn-small grey" disabled><i class="fa-solid fa-lock"></i> Locked</button>` : `<button class="btn-small" data-act="startPlan" data-id="${p.id}">Deposit</button>`}</div>`).join("") || `<div class="empty">${seriesFilter === "All" && machineFilter === "All machines" ? "The admin has not added any plans yet." : "No machines here yet."}</div>`;
+  $("depList").innerHTML = list.map(p => `<div class="dep-card">${p.image && !lite ? `<img class="dep-img" src="${p.image}" alt="">` : `<div class="dep-ico"><i class="fa-solid fa-piggy-bank"></i></div>`}<div class="dep-info"><div class="n">${esc(p.name)} ${tags(p)}</div><div class="m">Lock ${p.lockDays} days &middot; Min ${fmt(p.minAmount)}${p.dailyAmount ? " &middot; +" + fmt(p.dailyAmount) + "/day" : ""}</div></div>${p.locked ? `<button class="btn-small grey" disabled><i class="fa-solid fa-lock"></i> Locked</button>` : `<button class="btn-small" data-act="startPlan" data-id="${p.id}">Deposit</button>`}</div>`).join("") || `<div class="empty">${seriesFilter === "All" && machineFilter === "All machines" ? "The admin has not added any plans yet." : "No machines here yet."}</div>`;
   const aw = mySavings.filter(x => x.status === "awaiting");
   $("dLocked").textContent = $("hSaved").textContent; $("dReady").textContent = $("hReady").textContent;
   $("dAwait").textContent = fmt(aw.reduce((t, x) => t + Number(x.amount || 0), 0));
@@ -787,10 +921,10 @@ function renderRecords() {
     const st = stateOf(s);
     let btns = "";
     if (s.status === "awaiting") btns = (s.sentAt ? "" : `<button class="btn-small green" data-act="sentMoney" data-id="${s.id}">I have sent the money</button>`) + `<button class="btn-small red" data-act="cancelSav" data-id="${s.id}">Cancel</button>`;
-    if (isAdmin && (s.status === "cancelled" || s.status === "awaiting")) btns += `<button class="btn-small red" data-act="delSaving" data-id="${s.id}">Delete</button>`;
+    if (isAdmin && ["cancelled", "awaiting", "rejected"].includes(s.status)) btns += `<button class="btn-small red" data-act="delSaving" data-id="${s.id}">Delete</button>`;
     if (st === "ready") btns = `<button class="btn-small green" data-act="reqWithdraw" data-id="${s.id}">Request withdrawal</button>`;
     return `<div class="card"><div class="title">${esc(s.planName)} <span class="tag ${st}">${stateText(s)}</span></div>
-      ${flowHtml(s)}
+      ${flowHtml(s)}${s.status === "rejected" ? `<div class="note" style="text-align:left;color:#fca5a5">Rejected: ${esc(s.rejectReason || "No reason given")}</div>` : ""}
       <div class="row"><span>Amount</span><span>${fmt(s.amount)}</span></div>
       ${s.depositRef ? `<div class="row"><span>Deposit receipt</span><span><button class="btn-small" data-act="receiptFor" data-id="${s.id}" data-type="deposit">${esc(s.depositRef)}</button></span></div>` : ""}${s.payoutRef ? `<div class="row"><span>Payout receipt</span><span><button class="btn-small" data-act="receiptFor" data-id="${s.id}" data-type="payout">${esc(s.payoutRef)}</button></span></div>` : ""}
       <div class="row"><span>Lock</span><span>${s.lockDays} days</span></div>
@@ -807,6 +941,9 @@ function renderRecords() {
 function renderAdmin() {
   const held = sum(allSavings, s => s.status === "active" || s.status === "withdraw_requested");
   const owed = sum(allSavings, s => s.status === "withdraw_requested");
+  if (document.activeElement !== $("opName")) $("opName").value = general.operatorName || "";
+  if (document.activeElement !== $("opStatus")) $("opStatus").value = general.operatorStatus || "";
+  if (document.activeElement !== $("opContact")) $("opContact").value = general.operatorContact || "";
   if (document.activeElement !== $("wdHours")) $("wdHours").value = general.withdrawHours ?? "";
   if (document.activeElement !== $("scPhone")) $("scPhone").value = general.supportPhone || "";
   $("autoNote").textContent = general.autoApprove ? "Auto register: new members use the app straight after they register." : "Wait for approval: new members wait until an admin approves them.";
@@ -815,10 +952,82 @@ function renderAdmin() {
   $("aHeld").textContent = fmt(held); $("aOwed").textContent = fmt(owed);
   $("aResets").innerHTML = resets.map(r => `<div class="card"><div class="title">${esc(r.name)}</div><div class="row"><span>Phone</span><span>+${esc(r.phone)}</span></div><div class="row"><span>Asked</span><span>${dt(r.at)}</span></div><div class="note" style="text-align:left;margin:8px 0">Quickest: tap <b style="color:#fff">Set new password</b> below. Or by hand: 1. In Firebase open Authentication, then Users. 2. Find <b style="color:#fff">${esc(r.phone)}@ajx-savings.app</b>. 3. Tap the three dots, then Delete account. 4. Tap Done here and tell the member to register again with the same phone.</div><div class="actions">${users.find(x => x.phone === r.phone && x.role !== "admin") ? `<button class="btn-small" data-act="setPw" data-id="${users.find(x => x.phone === r.phone).id}">Set new password</button>` : ""}<button class="btn-small green" data-act="doneReset" data-id="${r.id}">Done</button></div></div>`).join("") || `<div class="empty">None</div>`;
   $("aPending").innerHTML = users.filter(u => u.status === "pending").map(u => `<div class="card"><div class="title">${esc(u.name)}</div><div class="row"><span>Phone</span><span>+${esc(u.phone)}</span></div><div class="actions"><button class="btn-small green" data-act="approveUser" data-id="${u.id}">Approve</button><button class="btn-small red" data-act="rejectUser" data-id="${u.id}">Remove</button></div></div>`).join("") || `<div class="empty">None</div>`;
-  $("aDeposits").innerHTML = allSavings.filter(s => s.status === "awaiting").sort((a, b) => ms(a.createdAt) - ms(b.createdAt)).map(s => `<div class="card"><div class="title">${esc(s.name)} · ${fmt(s.amount)}</div><div class="row"><span>Plan</span><span>${esc(s.planName)} (${s.lockDays}d)</span></div>${dailyFor(s) ? `<div class="row"><span>Daily commission</span><span>${fmt(dailyFor(s))}</span></div>` : ""}${s.sentAt ? `<div class="row"><span>Member says</span><span style="color:#6ee7b7;font-weight:800">Money sent</span></div>` : ""}${s.provider ? `<div class="row"><span>Pays with</span><span>${esc(s.provider)} +${esc(s.payerPhone || "")}</span></div>` : ""}<div class="row"><span>Phone</span><span>+${esc(s.phone)}</span></div><div class="row"><span>Requested</span><span>${dt(s.createdAt)}</span></div><div class="actions"><button class="btn-small green" data-act="confirmDep" data-id="${s.id}">Money received - confirm</button><button class="btn-small red" data-act="cancelSav" data-id="${s.id}">Reject</button></div></div>`).join("") || `<div class="empty">None</div>`;
+  $("aDeposits").innerHTML = allSavings.filter(s => s.status === "awaiting").sort((a, b) => ms(a.createdAt) - ms(b.createdAt)).map(s => `<div class="card"><div class="title">${esc(s.name)} · ${fmt(s.amount)}</div><div class="row"><span>Plan</span><span>${esc(s.planName)} (${s.lockDays}d)</span></div>${dailyFor(s) ? `<div class="row"><span>Daily commission</span><span>${fmt(dailyFor(s))}</span></div>` : ""}${s.txId ? `<div class="row"><span>Transaction ID</span><span style="font-weight:800">${esc(s.txId)}</span></div>` : ""}${s.sentAt ? `<div class="row"><span>Member says</span><span style="color:#6ee7b7;font-weight:800">Money sent</span></div>` : ""}${s.provider ? `<div class="row"><span>Pays with</span><span>${esc(s.provider)} +${esc(s.payerPhone || "")}</span></div>` : ""}<div class="row"><span>Phone</span><span>+${esc(s.phone)}</span></div><div class="row"><span>Requested</span><span>${dt(s.createdAt)}</span></div><div class="actions"><button class="btn-small green" data-act="confirmDep" data-id="${s.id}">Check and confirm</button><button class="btn-small red" data-act="rejectDep" data-id="${s.id}">Reject</button></div></div>`).join("") || `<div class="empty">None</div>`;
   $("aWithdraws").innerHTML = allSavings.filter(s => s.status === "withdraw_requested").map(s => `<div class="card"><div class="title">${esc(s.name)} · pay ${fmt(payoutOf(s))}</div>${wdHours() > 0 && dueOf(s) ? `<div class="row"><span>Pay within</span><span class="cdp" style="color:#fcd34d;font-weight:800" data-t="${dueOf(s)}">${cdpText(dueOf(s))}</span></div>` : ""}<div class="row"><span>Saved</span><span>${fmt(s.amount)}</span></div><div class="row"><span>Commission earned</span><span>${fmt(earnOf(s))}</span></div><div class="row"><span>Phone</span><span>+${esc(s.phone)}</span></div><div class="row"><span>Release date</span><span>${dt(s.releaseAt)}</span></div><div class="actions"><button class="btn-small green" data-act="markPaid" data-id="${s.id}">I have paid this out</button></div></div>`).join("") || `<div class="empty">None</div>`;
-  $("aNums").innerHTML = adminNumCards(); $(curTab === "tabMachines" ? "mList" : "aPlans").innerHTML = adminPlanCards();
+  { const todo = users.filter(u => u.status === "pending").length + allSavings.filter(x => x.status === "awaiting" || x.status === "withdraw_requested").length + resets.length; $("admToday").textContent = "Today" + (todo ? " (" + todo + ")" : ""); }
+  $("aLog").innerHTML = auditRows.map(x => `<div class="card" style="padding:10px"><div class="row"><span style="color:#7dd3fc;font-weight:800">${esc(x.type)}</span><span>${dt(x.at)}</span></div><div class="row"><span>${esc(x.byName || "")}</span><span></span></div><div class="note" style="text-align:left;word-break:break-all;margin:4px 0 0;font-size:.78rem">${esc(x.detail || "")}</div></div>`).join("") || `<div class="empty">No actions yet</div>`; $("aNums").innerHTML = adminNumCards(); $(curTab === "tabMachines" ? "mList" : "aPlans").innerHTML = adminPlanCards();
   $("aMembers").innerHTML = users.filter(u => u.status === "approved").map(u => `<div class="card"><div class="row"><span><b style="color:#fff">${esc(u.name)}</b> ${u.role === "admin" ? '<span class="tag active">Admin</span>' : ""}</span><span>+${esc(u.phone)}</span></div>${u.id !== myUid ? `<div class="actions">${u.role !== "admin" ? `<button class="btn-small" data-act="setPw" data-id="${u.id}">Set password</button>` : ""}<button class="btn-small grey" data-act="toggleAdmin" data-id="${u.id}">${u.role === "admin" ? "Remove admin" : "Make admin"}</button><button class="btn-small red" data-act="rejectUser" data-id="${u.id}">Remove</button></div>` : ""}</div>`).join("");
+}
+function renderTermsOp() {
+  const g = general || {}, any = g.operatorName || g.operatorStatus || g.operatorContact;
+  $("termsOp").innerHTML = `<div class="title">Who runs this app</div>` + (any ? `<div class="row"><span>Name</span><span>${esc(g.operatorName || "Not set")}</span></div><div class="row"><span>Registration</span><span>${esc(g.operatorStatus || "Not set")}</span></div><div class="row"><span>Contact</span><span>${esc(g.operatorContact || "Not set")}</span></div>` : `<p class="note" style="text-align:left">The group has not added its details yet.</p>`);
+}
+function loadFlw() {
+  return new Promise((res, rej) => {
+    if (window.FlutterwaveCheckout) return res();
+    const sc = document.createElement("script"); sc.src = "https://checkout.flutterwave.com/v3.js"; sc.onload = res;
+    sc.onerror = () => rej(new Error("Could not load the payment page. Check your internet and try again."));
+    document.head.appendChild(sc);
+  });
+}
+async function payInline(savingId, amount, phone, name) {
+  try { await loadFlw(); } catch (e) { return alert(e.message); }
+  let paid = false, box = null;
+  box = window.FlutterwaveCheckout({
+    public_key: FLW_PUBLIC_KEY, tx_ref: savingId + "_" + Date.now(), amount, currency: "UGX", payment_options: "mobilemoneyuganda",
+    customer: { email: phone + "@ajx-savings.app", phone_number: phone, name },
+    customizations: { title: "AJX Savings Hub", description: "Deposit" },
+    callback: async data => {
+      paid = true;
+      try { if (box && box.close) box.close(); } catch (e) { }
+      try { await fsUpdateDoc(doc(db, "savings", savingId), { sentAt: serverTimestamp(), txId: String(data.transaction_id || data.flw_ref || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20) }); } catch (e) { }
+      modal(`<h3>Payment received</h3><p class="note" style="text-align:left">Your payment of <b>${fmt(amount)}</b> went through. The admin will now check it and confirm your deposit. Then your days and commission start.</p><button class="btn-submit" id="mGo">OK</button>`);
+      $("mGo").onclick = () => { closeModal(); openTab("tabRecords"); };
+    },
+    onclose: () => { if (!paid) { modal(`<h3>Payment not completed</h3><p class="note" style="text-align:left">No money was taken. Your request is saved in Records. You can cancel it there, or start again.</p><button class="btn-submit" id="mGo">OK</button>`); $("mGo").onclick = () => { closeModal(); openTab("tabRecords"); }; } }
+  });
+}
+function askTxId(id, after) {
+  modal(`<h3>Transaction ID</h3><p class="note" style="text-align:left">Open the message from MTN or Airtel that confirms your payment and type the <b>Transaction ID</b> from it. The admin uses it to find your payment. Each ID can only be used once.</p><input id="tid" class="input-field plain" placeholder="e.g. 1234567890" autocapitalize="characters" autocomplete="off"><div class="err" id="mErr"></div><button class="btn-submit" id="mGo">I have sent the money</button><button class="btn-small grey" id="tLater" style="width:100%;margin-top:10px;padding:12px">Not yet</button>`);
+  $("tLater").onclick = () => { closeModal(); if (after) after(); };
+  $("mGo").onclick = async () => {
+    const v = $("tid").value.trim().toUpperCase().replace(/\s+/g, "");
+    if (!/^[A-Z0-9]{6,20}$/.test(v)) return $("mErr").textContent = "Type the Transaction ID from your payment message (letters and numbers, 6 to 20 characters).";
+    $("mGo").disabled = true;
+    try { await fsUpdateDoc(doc(db, "savings", id), { sentAt: serverTimestamp(), txId: v }); closeModal(); if (after) after(); }
+    catch (e) { $("mGo").disabled = false; $("mErr").textContent = "Could not save. Check your internet and try again."; }
+  };
+}
+async function confirmDeposit(id, received) {
+  const sref = doc(db, "savings", id), cref = doc(db, "settings", "counter");
+  await runTransaction(db, async t => {
+    const ss = await t.get(sref); if (!ss.exists()) throw new Error("This request no longer exists.");
+    const s = ss.data(); if (s.status !== "awaiting") throw new Error("This deposit was already handled.");
+    const tid = String(s.txId || "").toUpperCase(); let tref = null;
+    if (tid) { tref = doc(db, "usedTx", tid); const ts = await t.get(tref); if (ts.exists()) throw new Error("DUP"); }
+    const cs = await t.get(cref), n = (cs.exists() ? Number(cs.data().n) : 0) + 1, ref = "AJX-" + String(n).padStart(6, "0");
+    const pl = plans.find(x => x.id === s.planId), amount = Number(received), daily = pl && pl.dailyAmount && pl.minAmount ? Math.round(Number(pl.dailyAmount) * amount / Number(pl.minAmount)) : 0, t0 = now();
+    t.update(sref, { status: "active", amount, requestedAmount: Number(s.amount), activatedAt: Timestamp.fromMillis(t0), releaseAt: Timestamp.fromMillis(dayStart(t0) + Number(s.lockDays) * 864e5), confirmedBy: myUid, dailyAmount: daily, depositRef: ref });
+    t.set(cref, { n });
+    t.set(doc(collection(db, "ledger")), { ref, type: "deposit", uid: s.uid, name: s.name, phone: s.phone, savingId: id, planName: s.planName || "", amount, provider: s.provider || "", payerPhone: s.payerPhone || "", txId: tid, lockDays: Number(s.lockDays), dailyAmount: daily, startDay: dayStart(t0), lastDay: dayStart(t0) + (Number(s.lockDays) - 1) * 864e5, by: myUid, byName: me.name, createdAt: serverTimestamp() });
+    if (tref) t.set(tref, { savingId: id, ref, by: myUid, at: serverTimestamp() });
+  });
+}
+function openConfirm(id) {
+  const s = allSavings.find(x => x.id === id); if (!s) return;
+  const pl = plans.find(x => x.id === s.planId), min = pl ? Number(pl.minAmount) : 0;
+  modal(`<h3>Confirm deposit</h3><div class="row"><span>Member</span><span>${esc(s.name)}</span></div><div class="row"><span>Phone</span><span>+${esc(s.phone)}</span></div><div class="row"><span>Machine</span><span>${esc(s.planName)}</span></div><div class="row"><span>Asked to deposit</span><span>${fmt(s.amount)}</span></div><div class="row"><span>Paid with</span><span>${esc(s.provider || "-")} +${esc(s.payerPhone || "")}</span></div><div class="row"><span>Transaction ID</span><span style="font-weight:800;color:${s.txId ? "#6ee7b7" : "#fca5a5"}">${s.txId ? esc(s.txId) : "Not given"}</span></div><p class="note" style="text-align:left">Check this ID and the amount in your MTN or Airtel statement before you confirm. If the member paid online, find the ID under Transactions in your Flutterwave dashboard and check the amount and that it says successful.</p><label>Amount you really received (UGX)</label><input id="cfAmt" type="number" inputmode="numeric" class="input-field plain" value="${Number(s.amount)}"><div class="err" id="mErr"></div><button class="btn-submit" id="mGo">Confirm money received</button><button class="btn-small grey" id="cfClose" style="width:100%;margin-top:10px;padding:12px">Close</button>`);
+  $("cfClose").onclick = closeModal;
+  $("mGo").onclick = async () => {
+    const rec = Math.floor(Number($("cfAmt").value));
+    if (!(rec > 0)) return $("mErr").textContent = "Enter the amount you received.";
+    if (rec < min) return $("mErr").textContent = "That is below this machine's minimum of " + fmt(min) + ". Use Reject instead.";
+    if (!s.txId && !confirm("No transaction ID was given. Confirm anyway?")) return;
+    if (rec !== Number(s.amount) && !confirm("The member asked for " + fmt(s.amount) + " but you received " + fmt(rec) + ". Confirm the deposit as " + fmt(rec) + "?")) return;
+    $("mGo").disabled = true;
+    try { await confirmDeposit(id, rec); closeModal(); }
+    catch (e) { $("mGo").disabled = false; $("mErr").textContent = e.message === "DUP" ? "This transaction ID was already used for another deposit. Do not confirm it." : (e.code ? "Could not confirm. Check the rules are published. (" + e.code + ")" : e.message); }
+  };
 }
 function renderChat() {
   $("chatForm").style.display = isAdmin ? "flex" : "none";
@@ -856,14 +1065,16 @@ function renderDraws() {
 async function action(act, id, el) {
   try {
     if (act === "startPlan") {
+      const mode = manualNext ? "manual" : PAYMENTS_ON ? "server" : FLW_PUBLIC_KEY ? "inline" : "manual", useOnline = mode !== "manual"; manualNext = false;
+      if (!termsOk()) return showTermsGate();
+      if (mySavings.filter(x => x.status === "awaiting").length >= 3) return alert("You already have 3 deposits waiting for confirmation. Please wait for them to be confirmed, or cancel one.");
       const p = plans.find(x => x.id === id); if (!p) return;
       if (p.locked) return alert("This machine is locked right now.");
-      modal(`<h3>${esc(p.name)} ${tags(p)}</h3><p class="note" style="text-align:left">Lock: ${p.lockDays} days. Minimum ${fmt(p.minAmount)}. ${PAYMENTS_ON ? "You will get a prompt on your phone to approve the payment with your mobile money PIN." : "After you pay the treasurer, the admin confirms."} Your ${p.lockDays} days begin once the money is confirmed. On the release date you can withdraw your savings plus the commission earned.</p><label>Amount (${CURRENCY})</label><input id="mAmt" type="number" inputmode="numeric" class="input-field plain" min="${p.minAmount}" placeholder="${p.minAmount}"><label>Pay with</label><div class="series-bar" id="provBar"><button type="button" class="series-chip on" data-prov="MTN">MTN MoMo</button><button type="button" class="series-chip" data-prov="AIRTEL">Airtel Money</button></div>${PAYMENTS_ON ? "" : `<div id="payTo"></div>`}<label>${PAYMENTS_ON ? "Mobile money number" : "Your number you will pay from"}</label><input id="mPhone" type="tel" inputmode="numeric" class="input-field plain" value="${esc(me.phone)}" placeholder="2567..."><div class="err" id="mErr"></div><button class="btn-submit" id="mGo">${PAYMENTS_ON ? "Pay now" : "Request this plan"}</button>`);
+      modal(`<h3>${esc(p.name)} ${tags(p)}</h3><p class="note" style="text-align:left">Lock: ${p.lockDays} days. Minimum ${fmt(p.minAmount)}. ${useOnline ? "You will get a prompt on your phone to approve the payment with your mobile money PIN." : "After you pay the treasurer, the admin confirms."} Your ${p.lockDays} days begin once the money is confirmed. On the release date you can withdraw your savings plus the commission earned.</p><label>Amount (${CURRENCY})</label><input id="mAmt" type="number" inputmode="numeric" class="input-field plain" min="${p.minAmount}" placeholder="${p.minAmount}"><label>Pay with</label><div class="series-bar" id="provBar"><button type="button" class="series-chip on" data-prov="MTN">MTN MoMo</button><button type="button" class="series-chip" data-prov="AIRTEL">Airtel Money</button></div>${useOnline ? "" : `<div id="payTo"></div><div class="note" style="text-align:left;font-size:.85rem">After you pay, come back and type the Transaction ID from your payment message.</div>`}<label>${useOnline ? "Mobile money number" : "Your number you will pay from"}</label><input id="mPhone" type="tel" inputmode="numeric" class="input-field plain" value="${esc(me.phone)}" placeholder="2567..."><div class="err" id="mErr"></div><button class="btn-submit" id="mGo">${useOnline ? "Pay now" : "Request this plan"}</button>`);
       let prov = "MTN";
       const showPayTo = () => {
         if (!$("payTo")) return;
-        const list = payNums[prov === "MTN" ? "mtn" : "airtel"] || [];
-        $("payTo").innerHTML = `<label>Send your money to this ${prov === "MTN" ? "MTN" : "Airtel"} number</label>` + (list.length ? list.map(n => `<div class="dep-card" style="padding:10px"><div class="dep-info"><div class="n">+${esc(n.number)}</div><div class="m">${esc(n.name || "")}</div></div><button type="button" class="btn-small" data-copy="${esc(n.number)}">Copy</button></div>`).join("") : `<div class="note" style="text-align:left">No ${prov === "MTN" ? "MTN" : "Airtel"} number has been added yet. Please ask the admin.</div>`);
+        $("payTo").innerHTML = `<label>Pay with ${prov === "MTN" ? "MTN" : "Airtel"}</label>` + payToList(prov);
       };
       showPayTo();
       if ($("payTo")) $("payTo").onclick = e => { const b = e.target.closest("[data-copy]"); if (b && navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; }); };
@@ -873,6 +1084,7 @@ async function action(act, id, el) {
         $("mErr").textContent = "";
         const a = Math.floor(Number($("mAmt").value));
         if (!a || a < Number(p.minAmount)) return $("mErr").textContent = "Minimum is " + fmt(p.minAmount);
+        if (a > MAX_DEPOSIT) return $("mErr").textContent = "The largest deposit is " + fmt(MAX_DEPOSIT);
         $("mGo").disabled = true;
         let pay = String($("mPhone").value).replace(/\D/g, "");
         if (pay.startsWith("0")) pay = "256" + pay.slice(1);
@@ -886,12 +1098,13 @@ async function action(act, id, el) {
           $("mGo").disabled = false;
           return $("mErr").textContent = err.code === "permission-denied" ? "The app could not save this request. The admin must publish the latest Firestore rules." : "Could not send the request (" + (err.code || "error") + "). Check your internet and try again.";
         }
-        if (!PAYMENTS_ON) {
+        if (!useOnline) {
           modal(`<h3>Request sent</h3><p class="note" style="text-align:left"><b>Step 1.</b> Send <b>${fmt(a)}</b> by ${prov === "MTN" ? "MTN MoMo" : "Airtel Money"} to this number:</p>${payToList(prov)}<p class="note" style="text-align:left"><b>Step 2.</b> After you have sent the money, tap the button below. The admin will confirm it, then your plan and daily commission start counting.</p><button class="btn-submit" id="sDone">I have sent the money</button><button class="btn-small grey" id="sLater" style="width:100%;margin-top:10px;padding:12px">I will pay later</button>`);
-          $("sDone").onclick = async () => { try { await updateDoc(doc(db, "savings", ref.id), { sentAt: serverTimestamp() }); } catch (x) { } closeModal(); openTab("tabRecords"); };
+          $("sDone").onclick = () => askTxId(ref.id, () => openTab("tabRecords"));
           $("sLater").onclick = () => { closeModal(); openTab("tabRecords"); };
           return;
         }
+        if (mode === "inline") { $("mGo").textContent = "Opening payment..."; closeModal(); return payInline(ref.id, a, pay, me.name); }
         try {
           $("mGo").textContent = "Sending request...";
           const { getFunctions, httpsCallable } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js");
@@ -910,7 +1123,7 @@ async function action(act, id, el) {
       modal(`<h3>Set password</h3><p class="note" style="text-align:left">New password for <b>${esc(u.name)}</b> (+${esc(u.phone)}). You must tell the member the new password yourself, and ask them to change it at My, then Password.</p><label>New password</label><input id="spNew" type="text" class="input-field plain" autocomplete="off" placeholder="At least 6 characters"><div class="err" id="mErr"></div><button class="btn-submit" id="mGo">Save password</button>`);
       $("mGo").onclick = async () => {
         const n = $("spNew").value.trim();
-        if (n.length < 6) return $("mErr").textContent = "The password must be at least 6 characters.";
+        if (n.length < 8) return $("mErr").textContent = "The password must be at least 8 characters.";
         $("mGo").disabled = true; $("mErr").textContent = "";
         try {
           const { getFunctions, httpsCallable } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js");
@@ -921,6 +1134,9 @@ async function action(act, id, el) {
           $("mErr").textContent = err.code === "functions/not-found" || err.code === "functions/internal" && !err.message.includes("Password") ? "The password service is not switched on yet. See the steps to deploy it." : (err.message || "Could not set the password.");
         }
       };
+    }
+    else if (act === "saveTermsInfo") {
+      await setDoc(doc(db, "settings", "general"), { operatorName: $("opName").value.trim().slice(0, 80), operatorStatus: $("opStatus").value.trim().slice(0, 140), operatorContact: $("opContact").value.trim().slice(0, 80) }, { merge: true }); alert("Saved");
     }
     else if (act === "recalcRelease") {
       const fixes = allSavings.filter(x => x.status === "active" && ms(x.releaseAt)).map(x => { const st = ms(x.activatedAt) || (ms(x.releaseAt) - Number(x.lockDays) * 864e5); return { x, rel: dayStart(st) + Number(x.lockDays) * 864e5 }; }).filter(f => f.rel !== ms(f.x.releaseAt));
@@ -960,7 +1176,7 @@ async function action(act, id, el) {
       $("mGo").onclick = async () => {
         const o = $("cpOld").value, n = $("cpNew").value;
         if (!o) return $("mErr").textContent = "Enter your current password.";
-        if (n.length < 6) return $("mErr").textContent = "The new password must be at least 6 characters.";
+        if (n.length < 8) return $("mErr").textContent = "The new password must be at least 8 characters.";
         if (n !== $("cpNew2").value) return $("mErr").textContent = "The new passwords do not match.";
         if (n === o) return $("mErr").textContent = "Choose a different password from the current one.";
         $("mGo").disabled = true; $("mErr").textContent = "";
@@ -975,7 +1191,7 @@ async function action(act, id, el) {
         }
       };
     }
-    else if (act === "sentMoney") await updateDoc(doc(db, "savings", id), { sentAt: serverTimestamp() });
+    else if (act === "sentMoney") askTxId(id);
     else if (act === "cancelSav") { if (confirm("Cancel this request?")) await updateDoc(doc(db, "savings", id), { status: "cancelled" }); }
     else if (act === "withdrawAll") {
       const rd = mySavings.filter(isReady);
@@ -991,32 +1207,42 @@ async function action(act, id, el) {
         for (const x of rd) await updateDoc(doc(db, "savings", x.id), { status: "withdraw_requested", withdrawRequestedAt: serverTimestamp() });
     }
     else if (act === "reqWithdraw") { if (confirm("Request your withdrawal now?" + (wdHours() > 0 ? " The money reaches you about " + wdHours() + " hour(s) after you request." : ""))) await updateDoc(doc(db, "savings", id), { status: "withdraw_requested", withdrawRequestedAt: serverTimestamp() }); }
-    else if (act === "confirmDep") {
-      const s = allSavings.find(x => x.id === id);
-      if (confirm(`Confirm that ${fmt(s.amount)} was received from ${s.name}?`))
-      { const pl = plans.find(x => x.id === s.planId), daily = pl && pl.dailyAmount && pl.minAmount ? Math.round(Number(pl.dailyAmount) * Number(s.amount) / Number(pl.minAmount)) : 0;
-        try {
-          const ref = await nextRef(), t0 = now(), bt = writeBatch(db);
-          bt.update(doc(db, "savings", id), { status: "active", activatedAt: Timestamp.fromMillis(t0), releaseAt: Timestamp.fromMillis(dayStart(t0) + Number(s.lockDays) * 864e5), confirmedBy: myUid, dailyAmount: daily, depositRef: ref });
-          bt.set(doc(collection(db, "ledger")), { ref, type: "deposit", uid: s.uid, name: s.name, phone: s.phone, savingId: id, planName: s.planName || "", amount: Number(s.amount), provider: s.provider || "", payerPhone: s.payerPhone || "", lockDays: Number(s.lockDays), dailyAmount: daily, startDay: dayStart(t0), lastDay: dayStart(t0) + (Number(s.lockDays) - 1) * 864e5, by: myUid, byName: me.name, createdAt: serverTimestamp() });
-          await bt.commit();
-        } catch (err) { alert("Could not confirm. Check the rules are published and try again. (" + (err.code || "error") + ")"); } }
-    }
+    else if (act === "confirmDep") openConfirm(id);
     else if (act === "markPaid") {
-      const s = allSavings.find(x => x.id === id); if (!s) return;
-      const comm = earnOf(s), total = Number(s.amount) + comm;
-      if (!confirm("Confirm you have paid " + s.name + " " + fmt(total) + "?")) return;
+      const s0 = allSavings.find(x => x.id === id); if (!s0) return;
+      if (!confirm("Confirm you have paid " + s0.name + " " + fmt(payoutOf(s0)) + "?")) return;
       try {
-        const ref = await nextRef(), bt = writeBatch(db);
-        bt.update(doc(db, "savings", id), { status: "paid", paidAt: serverTimestamp(), paidBy: myUid, payoutRef: ref, paidCommission: comm, paidTotal: total });
-        bt.set(doc(collection(db, "ledger")), { ref, type: "payout", uid: s.uid, name: s.name, phone: s.phone, savingId: id, planName: s.planName || "", amount: Number(s.amount), commission: comm, total, by: myUid, byName: me.name, createdAt: serverTimestamp() });
-        await bt.commit();
-      } catch (err) { alert("Could not mark as paid. Check the rules are published and try again. (" + (err.code || "error") + ")"); }
+        const sref = doc(db, "savings", id), cref = doc(db, "settings", "counter");
+        await runTransaction(db, async t => {
+          const ss = await t.get(sref); if (!ss.exists()) throw new Error("This request no longer exists.");
+          const s = { id, ...ss.data() }; if (s.status !== "withdraw_requested") throw new Error("This payout was already marked as paid.");
+          const comm = earnOf(s), total = Number(s.amount) + comm;
+          const cs = await t.get(cref), n = (cs.exists() ? Number(cs.data().n) : 0) + 1, ref = "AJX-" + String(n).padStart(6, "0");
+          t.update(sref, { status: "paid", paidAt: serverTimestamp(), paidBy: myUid, payoutRef: ref, paidCommission: comm, paidTotal: total });
+          t.set(cref, { n });
+          t.set(doc(collection(db, "ledger")), { ref, type: "payout", uid: s.uid, name: s.name, phone: s.phone, savingId: id, planName: s.planName || "", amount: Number(s.amount), commission: comm, total, by: myUid, byName: me.name, createdAt: serverTimestamp() });
+        });
+      } catch (err) { alert(err.code ? "Could not mark as paid. Check the rules are published. (" + err.code + ")" : err.message); }
     }
+    else if (act === "quickDeposit") {
+      if (!termsOk()) return showTermsGate();
+      const open = plans.filter(p => p.active !== false && !p.locked).sort((x, y) => Number(x.minAmount) - Number(y.minAmount));
+      if (!open.length) return alert("There are no machines open for deposit right now.");
+      modal(`<h3>Choose a machine</h3>${open.map(p => `<div class="dep-card">${p.image && !lite ? `<img class="dep-img" src="${p.image}" alt="">` : `<div class="dep-ico"><i class="fa-solid fa-gears"></i></div>`}<div class="dep-info"><div class="n">${esc(p.name)}</div><div class="m">From ${fmt(p.minAmount)} · ${p.lockDays} days${p.dailyAmount ? " · +" + fmt(p.dailyAmount) + " a day" : ""}</div></div><button class="btn-small" data-q="${p.id}">Choose</button></div>`).join("")}<button class="btn-small grey" id="mGo2" style="width:100%;margin-top:10px;padding:12px">Cancel</button>`);
+      $("mGo2").onclick = closeModal;
+      document.querySelectorAll("[data-q]").forEach(b => { b.onclick = () => action("startPlan", b.dataset.q); });
+    }
+    else if (act === "rejectDep") {
+      const s = allSavings.find(x => x.id === id); if (!s) return;
+      modal(`<h3>Reject deposit</h3><p class="note" style="text-align:left">${esc(s.name)} · ${fmt(s.amount)}. The member will see your reason.</p><input id="rjWhy" class="input-field plain" placeholder="e.g. Payment not found in my statement"><div class="err" id="mErr"></div><button class="btn-submit" id="mGo" style="background:#b91c1c">Reject deposit</button><button class="btn-small grey" id="rjClose" style="width:100%;margin-top:10px;padding:12px">Close</button>`);
+      $("rjClose").onclick = closeModal;
+      $("mGo").onclick = async () => { const why = $("rjWhy").value.trim(); if (why.length < 3) return $("mErr").textContent = "Write a short reason."; $("mGo").disabled = true; try { await fsUpdateDoc(doc(db, "savings", id), { status: "rejected", rejectReason: why.slice(0, 120), rejectedAt: serverTimestamp(), rejectedBy: myUid }); try { await addDoc(collection(db, "auditLog"), { type: "reject deposit", detail: (s.name + " " + s.amount + ": " + why).slice(0, 200), by: myUid, byName: me.name, at: serverTimestamp() }); } catch (e2) { } closeModal(); } catch (e) { $("mGo").disabled = false; $("mErr").textContent = "Could not reject. Try again."; } };
+    }
+    else if (act === "toggleLite") setLite(!lite, true);
     else if (act === "delMsg") { if (confirm("Delete this message?")) await deleteDoc(doc(db, "messages", id)); }
     else if (act === "clearChat") {
       if (!confirm("Delete ALL chat messages? This cannot be undone.")) return;
-      const r = await getDocs(query(collection(db, "messages"), limit(400))); const bt = writeBatch(db); r.docs.forEach(d => bt.delete(d.ref)); await bt.commit(); alert("Chat cleared.");
+      const r = await getDocs(query(collection(db, "messages"), limit(400))); const bt = writeBatch(db); r.docs.forEach(d => bt.delete(d.ref)); await bt.commit(); audit("clear chat", r.size + " messages"); alert("Chat cleared.");
     }
     else if (act === "delDraw") { if (confirm("Delete this winner? That deposit gets its chance back.")) await deleteDoc(doc(db, "raffleSpins", id)); }
     else if (act === "rfToggle") await setDoc(doc(db, "settings", "raffle"), { open: !raffleCfg.open }, { merge: true });
@@ -1034,28 +1260,33 @@ async function action(act, id, el) {
       await setDoc(doc(db, "settings", "raffle"), { tiers, maxAll: tiers.length ? Math.max(...tiers.map(t => t.maxPrize)) : 0 }, { merge: true });
     }
     else if (act === "markPrize") {
-      const x = prizes.find(y => y.id === id); if (!x) return;
-      if (!confirm("Confirm you have paid " + x.name + " " + fmt(x.amount) + "?")) return;
+      const x0 = prizes.find(y => y.id === id); if (!x0) return;
+      if (!confirm("Confirm you have paid " + x0.name + " " + fmt(x0.amount) + "?")) return;
       try {
-        const ref = await nextRef(), bt = writeBatch(db);
-        bt.update(doc(db, "raffleSpins", id), { paid: true, paidAt: serverTimestamp(), payoutRef: ref });
-        bt.set(doc(collection(db, "ledger")), { ref, type: "prize", uid: x.uid, name: x.name, phone: x.phone, savingId: "", planName: "Raffle prize", amount: Number(x.amount), total: Number(x.amount), by: myUid, byName: me.name, createdAt: serverTimestamp() });
-        await bt.commit();
-      } catch (err) { alert("Could not mark as paid. Check the rules are published. (" + (err.code || "error") + ")"); }
+        const pref = doc(db, "raffleSpins", id), cref = doc(db, "settings", "counter");
+        await runTransaction(db, async t => {
+          const ps = await t.get(pref); if (!ps.exists()) throw new Error("This prize no longer exists.");
+          const x = ps.data(); if (x.paid) throw new Error("This prize was already paid.");
+          const cs = await t.get(cref), n = (cs.exists() ? Number(cs.data().n) : 0) + 1, ref = "AJX-" + String(n).padStart(6, "0");
+          t.update(pref, { paid: true, paidAt: serverTimestamp(), payoutRef: ref });
+          t.set(cref, { n });
+          t.set(doc(collection(db, "ledger")), { ref, type: "prize", uid: x.uid, name: x.name, phone: x.phone, savingId: "", planName: "Raffle prize", amount: Number(x.amount), total: Number(x.amount), by: myUid, byName: me.name, createdAt: serverTimestamp() });
+        });
+      } catch (err) { alert(err.code ? "Could not mark as paid. Check the rules are published. (" + err.code + ")" : err.message); }
     }
     else if (act === "clearDraws") {
       if (!confirm("Delete ALL winners? Every deposit gets its chance back.")) return;
-      const r = await getDocs(query(collection(db, "raffleSpins"), limit(400))); const bt = writeBatch(db); r.docs.forEach(d => bt.delete(d.ref)); await bt.commit(); alert("Raffle history cleared.");
+      const r = await getDocs(query(collection(db, "raffleSpins"), limit(400))); const bt = writeBatch(db); r.docs.forEach(d => bt.delete(d.ref)); await bt.commit(); audit("clear winners", r.size + " entries"); alert("Raffle history cleared.");
     }
     else if (act === "delSaving") {
-      const x = mySavings.find(y => y.id === id) || allSavings.find(y => y.id === id); if (!x || !["cancelled", "awaiting"].includes(x.status)) return alert("Only cancelled or unconfirmed requests can be deleted.");
+      const x = mySavings.find(y => y.id === id) || allSavings.find(y => y.id === id); if (!x || !["cancelled", "awaiting", "rejected"].includes(x.status)) return alert("Only cancelled, rejected or unconfirmed requests can be deleted.");
       if (confirm("Delete this request?")) await deleteDoc(doc(db, "savings", id));
     }
     else if (act === "clearCancelled") {
       const r = await getDocs(query(collection(db, "savings"), where("status", "==", "cancelled"), limit(400)));
       if (r.empty) return alert("There are no cancelled requests.");
       if (!confirm("Delete " + r.size + " cancelled request(s)?")) return;
-      const bt = writeBatch(db); r.docs.forEach(d => bt.delete(d.ref)); await bt.commit(); alert("Deleted " + r.size + " cancelled request(s).");
+      const bt = writeBatch(db); r.docs.forEach(d => bt.delete(d.ref)); await bt.commit(); audit("delete cancelled requests", r.size + " requests"); alert("Deleted " + r.size + " cancelled request(s).");
     }
     else if (act === "viewReceipt") { const x = ledger.find(y => y.id === id); if (x) openReceipt(x); }
     else if (act === "receiptFor") { const x = ledger.find(y => y.savingId === id && y.type === el.dataset.type); if (x) openReceipt(x); else alert("This receipt is not available."); }
@@ -1071,7 +1302,7 @@ async function action(act, id, el) {
     else if (act === "togglePlan") { const p = plans.find(x => x.id === id); await updateDoc(doc(db, "plans", id), { active: p.active === false }); }
     else if (act === "delNum") {
       const [net, i] = id.split(":"); if (!confirm("Delete this number?")) return;
-      const nw = { mtn: [...(payNums.mtn || [])], airtel: [...(payNums.airtel || [])] }; nw[net].splice(Number(i), 1);
+      const nw = { mtn: [...(payNums.mtn || [])], airtel: [...(payNums.airtel || [])], updatedAt: serverTimestamp(), updatedByName: me.name }; nw[net].splice(Number(i), 1);
       await setDoc(doc(db, "settings", "payNumbers"), nw);
     }
     else if (act === "editPlan") openPlanForm(id);
@@ -1111,12 +1342,16 @@ function openPlanForm(editId) {
 }
 $("addPlanBtn").addEventListener("click", () => openPlanForm());
 $("addNumBtn").addEventListener("click", () => {
-  modal(`<h3>Add a payment number</h3><label>Network</label><select id="nNet" class="input-field plain"><option value="mtn">MTN</option><option value="airtel">Airtel</option></select><label>Phone number</label><input id="nNum" type="tel" inputmode="numeric" class="input-field plain" placeholder="0772123456"><label>Name on the number</label><input id="nName" class="input-field plain" placeholder="e.g. Dickson (treasurer)"><div class="err" id="mErr"></div><button class="btn-submit" id="mGo">Save number</button>`);
+  modal(`<h3>Add a way to pay</h3><label>Network</label><select id="nNet" class="input-field plain"><option value="mtn">MTN</option><option value="airtel">Airtel</option></select><label>Type</label><select id="nKind" class="input-field plain"><option value="phone">Phone number</option><option value="merchant">Merchant code (MoMo Pay / Airtel Pay)</option></select><label id="nNumL">Phone number</label><input id="nNum" type="tel" inputmode="numeric" class="input-field plain" placeholder="0772123456"><label id="nNameL">Name on the number</label><input id="nName" class="input-field plain" placeholder="e.g. Dickson (treasurer)"><div class="err" id="mErr"></div><button class="btn-submit" id="mGo">Save</button>`);
+  const sync = () => { const m = $("nKind").value === "merchant"; $("nNumL").textContent = m ? "Merchant code (MTN 6 digits, Airtel 7 digits)" : "Phone number"; $("nNum").placeholder = m ? "e.g. 123456" : "0772123456"; $("nNameL").textContent = m ? "Business name (as registered with MTN or Airtel)" : "Name on the number"; $("nName").placeholder = m ? "e.g. AJX SAVINGS HUB" : "e.g. Dickson (treasurer)"; };
+  $("nKind").onchange = sync;
   $("mGo").onclick = async () => {
-    let n = $("nNum").value.replace(/\D/g, ""); if (n.startsWith("0")) n = "256" + n.slice(1);
-    if (!/^256\d{9}$/.test(n)) return $("mErr").textContent = "Enter a valid number, e.g. 0772123456";
-    const net = $("nNet").value, nw = { mtn: [...(payNums.mtn || [])], airtel: [...(payNums.airtel || [])] };
-    nw[net].push({ number: n, name: $("nName").value.trim().slice(0, 40) });
+    const net = $("nNet").value, merchant = $("nKind").value === "merchant";
+    let n = $("nNum").value.replace(/\D/g, "");
+    if (merchant) { if (!(net === "mtn" ? /^\d{6}$/ : /^\d{7}$/).test(n)) return $("mErr").textContent = net === "mtn" ? "An MTN merchant code has 6 digits." : "An Airtel merchant code has 7 digits."; }
+    else { if (n.startsWith("0")) n = "256" + n.slice(1); if (!/^256\d{9}$/.test(n)) return $("mErr").textContent = "Enter a valid number, e.g. 0772123456"; }
+    const nw = { mtn: [...(payNums.mtn || [])], airtel: [...(payNums.airtel || [])] };
+    nw[net].push({ ...(merchant ? { kind: "merchant" } : {}), number: n, name: $("nName").value.trim().slice(0, 40) }); nw.updatedAt = serverTimestamp(); nw.updatedByName = me.name;
     try { await setDoc(doc(db, "settings", "payNumbers"), nw); closeModal(); } catch (err) { $("mErr").textContent = "Could not save. Try again."; }
   };
 });
@@ -1178,16 +1413,16 @@ $("installBtn").addEventListener("click", async () => {
 });
 
 // release dates pass while the app is open
-setInterval(() => { if (me) renderAll(); }, 60000);
+setInterval(() => { if (me && !document.hidden) renderAll(); }, 60000);
 
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
 
-// wave background
-const canvas = $("waveCanvas"), ctx = canvas.getContext("2d");
+// wave background: 20 frames a second, paused when the app is hidden, a still picture in data saver mode
+const canvas = $("waveCanvas"), ctx = canvas.getContext("2d"), reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let W = canvas.width = innerWidth, H = canvas.height = innerHeight;
-addEventListener("resize", () => { W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
-let count = 0;
-(function draw() {
+addEventListener("resize", () => { W = canvas.width = innerWidth; H = canvas.height = innerHeight; drawWave(); });
+let count = 0, lastT = 0, running = false;
+function drawWave() {
   ctx.clearRect(0, 0, W, H);
   const cols = 32, rows = 35, SEP = 28;
   for (let ix = 0; ix < cols; ix++) for (let iy = 0; iy < rows; iy++) {
@@ -1196,8 +1431,22 @@ let count = 0;
     const p = 300 / (300 + y + 300), px = W / 2 + x * p, py = H / 1.35 + (z - y * .5) * p;
     if (py > 0 && py < H) { ctx.beginPath(); ctx.arc(px, py, Math.max(.5, 2 * p), 0, 6.283); ctx.fillStyle = `rgba(56,189,248,${Math.min(.6, p * .9)})`; ctx.fill(); }
   }
-  count += .04; requestAnimationFrame(draw);
-})();
+}
+function frame(t) {
+  running = false;
+  if (lite || reduced || document.hidden) { drawWave(); return; }
+  if (t - lastT >= 50) { lastT = t; count += .12; drawWave(); }
+  running = true; requestAnimationFrame(frame);
+}
+function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+function setLite(v, save) {
+  lite = v; document.body.classList.toggle("lite", v);
+  if (save) { try { localStorage.setItem("ajx_lite", v ? "1" : "0"); } catch (e) { } }
+  const l = $("liteLabel"); if (l) l.textContent = "Data saver: " + (v ? "On" : "Off");
+  renderAll(); kick();
+}
+setLite(lite, false);
 
 window.__ajxBooted = true; { const bm = document.getElementById("bootMsg"); if (bm) bm.remove(); }
 </script>
