@@ -256,17 +256,17 @@ body.lite *{animation:none!important;transition:none!important}
       <small style="margin:-4px 0 10px">Commission earned <b id="bEarn">0</b> &middot; Commission per day <b id="bDaily">0</b></small>
       <div class="bal-btns"><button class="bal-dep" data-act="quickDeposit"><i class="fa-solid fa-plus"></i> Deposit</button><button class="bal-wd" data-act="withdrawAll"><i class="fa-solid fa-hand-holding-dollar"></i> Withdraw</button></div></div>
     <div id="homeHint" style="text-align:center;color:#cbd5e1;margin:0 0 14px;font-size:1rem"></div>
-    <details class="gd" id="homeDetails"><summary><i class="fa-solid fa-list-check"></i>See all my numbers</summary><div class="gb" style="padding-bottom:6px">
-    <div class="hero-banner"><p>Your savings are held by the group. On the release date you receive <b>your savings plus the daily commission</b> shown on your machine.</p></div>
-    <div class="grid-2">
-      <div class="stat-card"><div class="stat-val" id="hSaved">0</div><div class="stat-label">Locked savings</div></div>
-      <div class="stat-card"><div class="stat-val" id="hReady">0</div><div class="stat-label">Ready to withdraw</div></div>
-    </div>
     <div class="grid-2">
       <div class="stat-card"><div class="stat-val" id="hAwait">0</div><div class="stat-label">Awaiting confirmation</div></div>
       <div class="stat-card"><div class="stat-val" id="hPaid">0</div><div class="stat-label">Withdrawn so far</div></div>
     </div>
+    <div id="legacyStats" style="display:none">
+    <div class="hero-banner" style="display:none"><p>Your savings are held by the group. On the release date you receive <b>your savings plus the daily commission</b> shown on your machine.</p></div>
     <div class="grid-2">
+      <div class="stat-card"><div class="stat-val" id="hSaved">0</div><div class="stat-label">Locked savings</div></div>
+      <div class="stat-card"><div class="stat-val" id="hReady">0</div><div class="stat-label">Ready to withdraw</div></div>
+    </div>
+        <div class="grid-2">
       <div class="stat-card"><div class="stat-val" id="hPend">0</div><div class="stat-label">Payout pending</div></div>
       <div class="stat-card"><div class="stat-val" id="hTotal">0</div><div class="stat-label">Total savings</div></div>
     </div>
@@ -279,26 +279,21 @@ body.lite *{animation:none!important;transition:none!important}
       <div class="stat-card"><div class="stat-val" id="hNext" style="font-size:.95rem">-</div><div class="stat-label">Next release</div></div>
       <div class="stat-card"><div class="stat-val" id="hMembers">0</div><div class="stat-label">Members</div></div>
     </div>
-    </div></details>
-    <div class="message-panel"><div class="message-header"><span class="message-title">Notices</span><span class="msg-more" data-tab="tabNotices" style="color:#67e8f9;text-decoration:underline;cursor:pointer;font-size:.9rem">More</span></div><div id="homeNotices"></div></div>
-    <div class="message-panel"><div class="message-header"><span class="message-title">How to use the app</span><span class="msg-more" data-tab="tabGuide" style="color:#67e8f9;text-decoration:underline;cursor:pointer;font-size:.9rem">More</span></div><p style="color:#94a3b8;margin:8px 0 0;font-size:.95rem">Learn how to deposit, earn your daily commission and withdraw, step by step.</p></div>
+    </div>
+    <div class="message-panel" id="homeNoticePanel"><div class="message-header"><span class="message-title">Notices</span><span class="msg-more" data-tab="tabNotices" style="color:#67e8f9;text-decoration:underline;cursor:pointer;font-size:.9rem">More</span></div><div id="homeNotices"></div></div>
+    <div class="message-panel" id="homeHow"><div class="message-header"><span class="message-title">How it works</span><span class="msg-more" data-tab="tabGuide" style="color:#67e8f9;text-decoration:underline;cursor:pointer;font-size:.9rem">More help</span></div><div style="color:#cbd5e1;line-height:1.7;margin-top:8px"><div><b style="color:#7dd3fc">1.</b> Tap <b>Deposit</b> and choose a machine.</div><div><b style="color:#7dd3fc">2.</b> Send the money, then type the Transaction ID.</div><div><b style="color:#7dd3fc">3.</b> The admin confirms, and your days and daily commission start.</div></div></div>
   </div>
 
 
   <div id="tabGuide" class="tab-content" style="display:none">
-    <h2 class="t">How to use the app</h2>
-    <p class="note" style="text-align:center">Tap any step to open it.</p>
-    <details class="gd" open><summary><i class="fa-solid fa-user-plus"></i>1. Create your account</summary><div class="gb"><p>Tap <b>Register</b>, enter your name, your phone number and a password, then log in with the same phone number and password.</p><p>Tick <b>Keep me signed in on this phone</b> if it is your own phone. On a shared phone, leave it unticked.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-house"></i>2. Understand your Home screen</summary><div class="gb"><p><b>Locked savings</b> is money that is counting its days.</p><p><b>Awaiting confirmation</b> is money you have asked to deposit that is not confirmed yet.</p><p><b>Ready to withdraw</b> is money whose days are finished.</p><p><b>Commission earned</b> is what you have earned so far, and <b>Commission per day</b> is what you earn each day.</p><p><b>Next release</b> shows when your next machine finishes.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-gears"></i>3. Choose a machine</summary><div class="gb"><p>Tap <b>Deposit</b> in the bottom bar. Use the tabs at the top to filter by series (A to D).</p><p>Each machine shows its photo, the <b>price</b>, the <b>number of days</b> and the <b>daily commission</b>. A machine marked <b>Locked</b> cannot be bought right now.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-wallet"></i>4. Make a deposit</summary><div class="gb"><p><b>Step 1.</b> Tap <b>Deposit</b> on the machine and type the amount. It must be at least the minimum shown.</p><p><b>Step 2.</b> Choose <b>MTN</b> or <b>Airtel</b> and type the number you will pay from.</p><p><b>Step 3.</b> Send the money to the number shown on the screen. Use the <b>Copy</b> button so you do not make a mistake.</p><p><b>Step 4.</b> Tap <b>I have sent the money</b> and type the <b>Transaction ID</b> from your MTN or Airtel payment message. Your deposit now shows as awaiting confirmation.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-circle-check"></i>5. After your deposit is confirmed</summary><div class="gb"><p>Your money moves to <b>Locked savings</b>, and <b>Day 1</b> starts on the day it is confirmed, even if that is late at night.</p><p>A new day starts every midnight (Uganda time), and your commission grows each day.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-clock-rotate-left"></i>6. Follow your progress in Records</summary><div class="gb"><p>Open <b>Records</b> to see every deposit. For each active machine you can see <b>Day 12 of 125</b>, a progress bar, the days left, the commission earned, the amount you will receive at the end, and a live countdown.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-hand-holding-dollar"></i>7. Withdraw your money</summary><div class="gb"><p>When the countdown ends, your money becomes <b>Ready</b>. Tap <b>Withdraw</b> on the Home screen and confirm.</p><p>It then shows as <b>Payout pending</b> with a countdown to when the money reaches your phone. When it is paid, it moves to <b>Withdrawn so far</b>.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-dharmachakra"></i>8. Raffle, chat and notices</summary><div class="gb"><p>On the <b>Raffle</b> tab you earn <b>one chance for every confirmed deposit</b>. The prize depends on how big that deposit is, and the prize levels are listed there. Tap <b>Play my chance</b> and the wheel spins.</p><p>Open <b>More</b>, then <b>Messages</b> to read what the admin posted.</p><p><b>Notices</b> on the Home screen show important announcements.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-lock"></i>9. Keep your account safe</summary><div class="gb"><p>Never share your password or your mobile money PIN with anyone.</p><p>Only send money to the numbers shown inside this app.</p><p>Change your password any time at <b>My, then Password</b>, and always <b>Sign out</b> on a phone that is not yours.</p></div></details>
-    <details class="gd"><summary><i class="fa-solid fa-download"></i>10. Put the app on your phone</summary><div class="gb"><p>Open <b>My</b> and tap <b>Download App</b>, or open the browser menu (the three dots) and choose <b>Add to Home screen</b>. The app then opens like any other app on your phone.</p><p>On a weak signal, turn on <b>Data saver</b> in My, then Account. It stops the animation and hides machine photos.</p></div></details>
+    <h2 class="t">Help</h2>
+    <details class="gd" open><summary><i class="fa-solid fa-wallet"></i>Make a deposit</summary><div class="gb"><p>Tap <b>Deposit</b>, choose a machine and type the amount. Pay with MTN or Airtel to the number or code shown. Use <b>Copy</b> so you make no mistake.</p><p>Then tap <b>I have sent the money</b> and type the <b>Transaction ID</b> from your payment message.</p></div></details>
+    <details class="gd"><summary><i class="fa-solid fa-circle-check"></i>After the admin confirms</summary><div class="gb"><p>Your money moves to <b>Locked</b>. <b>Day 1</b> starts on the day it is confirmed, even late at night, and a new day starts at 12:00 am. Your commission grows every day.</p></div></details>
+    <details class="gd"><summary><i class="fa-solid fa-clock-rotate-left"></i>Follow your progress</summary><div class="gb"><p>Open <b>Records</b> to see the day, a progress bar, your commission, the amount you will receive and a live countdown. Your receipts are under <b>More</b>.</p></div></details>
+    <details class="gd"><summary><i class="fa-solid fa-hand-holding-dollar"></i>Withdraw your money</summary><div class="gb"><p>When the countdown ends, the money is <b>Ready</b>. Tap <b>Withdraw</b> on Home. A countdown shows when the money reaches your phone. When it is paid, it moves to <b>Withdrawn so far</b>.</p></div></details>
+    <details class="gd"><summary><i class="fa-solid fa-lock"></i>Keep your account safe</summary><div class="gb"><p>Never share your password or your mobile money PIN. Only pay the numbers and codes shown inside this app.</p><p>Change your password under <b>More</b>. Sign out on a phone that is not yours. On a weak signal, turn on <b>Data saver</b> under More.</p></div></details>
   </div>
+
   <div id="tabNotices" class="tab-content" style="display:none"><h2 class="t">Notices</h2><div id="noticeList"></div></div>
 
   <div id="tabRaffle" class="tab-content" style="display:none">
@@ -358,17 +353,16 @@ body.lite *{animation:none!important;transition:none!important}
 
   <div id="tabMy" class="tab-content" style="display:none">
     <div class="my-header-row"><div><div class="my-user-title" id="myName">-</div><div class="my-user-phone"><span id="myPhone"></span><span class="my-user-badge" id="myRole">Member</span></div></div><div class="my-avatar-ring"><i class="fa-solid fa-sun"></i></div></div>
-    <div class="my-wallet-card"><div class="my-wallet-grid"><div><span class="my-wallet-label">Locked</span><span class="my-wallet-val" id="mLocked">0</span></div><div><span class="my-wallet-label">Ready</span><span class="my-wallet-val" id="mReady">0</span></div></div></div>
+    <div class="my-wallet-card" style="display:none"><div class="my-wallet-grid"><div><span class="my-wallet-label">Locked</span><span class="my-wallet-val" id="mLocked">0</span></div><div><span class="my-wallet-label">Ready</span><span class="my-wallet-val" id="mReady">0</span></div></div></div>
     <div class="my-menu-box">
       <div class="my-sec">Money</div><div class="my-menu-grid">
-      <div class="my-menu-item" data-tab="tabDeposit"><div class="my-icon-btn"><i class="fa-solid fa-wallet"></i></div><span class="my-menu-label">Deposit</span></div>
       <div class="my-menu-item" data-act="withdrawAll"><div class="my-icon-btn"><i class="fa-solid fa-hand-holding-dollar"></i></div><span class="my-menu-label">Withdraw</span></div>
       <div class="my-menu-item" data-tab="tabLedger"><div class="my-icon-btn"><i class="fa-solid fa-receipt"></i></div><span class="my-menu-label">Receipts</span></div>
       </div>
       <div class="my-sec">Community</div><div class="my-menu-grid">
-      <div class="my-menu-item" data-tab="tabNotices"><div class="my-icon-btn"><i class="fa-solid fa-bell"></i></div><span class="my-menu-label">Notices</span></div>
-      <div class="my-menu-item" data-tab="tabChats"><div class="my-icon-btn"><i class="fa-solid fa-comments"></i></div><span class="my-menu-label">Messages</span></div>
-      <div class="my-menu-item" data-tab="tabRaffle"><div class="my-icon-btn"><i class="fa-solid fa-dharmachakra"></i></div><span class="my-menu-label">Raffle</span></div>
+      <div class="my-menu-item" id="tileNotices" data-tab="tabNotices"><div class="my-icon-btn"><i class="fa-solid fa-bell"></i></div><span class="my-menu-label">Notices</span></div>
+      <div class="my-menu-item" id="tileMessages" data-tab="tabChats"><div class="my-icon-btn"><i class="fa-solid fa-comments"></i></div><span class="my-menu-label">Messages</span></div>
+      <div class="my-menu-item" id="tileRaffle" data-tab="tabRaffle"><div class="my-icon-btn"><i class="fa-solid fa-dharmachakra"></i></div><span class="my-menu-label">Raffle</span></div>
       <div class="my-menu-item" id="shareBtn"><div class="my-icon-btn"><i class="fa-solid fa-share-nodes"></i></div><span class="my-menu-label">Share</span></div>
       </div>
       <div class="my-sec">Help</div><div class="my-menu-grid">
@@ -497,7 +491,7 @@ function resetIdle() {
   if (!keep) idleT = setTimeout(() => { if (me) signOut(auth); }, 15 * 60 * 1000);
 }
 ["click", "touchstart", "keydown", "scroll"].forEach(ev => addEventListener(ev, resetIdle, { passive: true }));
-const APP_VERSION = "2026-11-30 c";
+const APP_VERSION = "2026-12-01 a";
 document.querySelectorAll("[data-ver]").forEach(e => { e.textContent = "Version " + APP_VERSION; });
 const authMsg = e => ({ "auth/invalid-credential": "Wrong phone number or password.", "auth/user-not-found": "No account with this phone number.", "auth/wrong-password": "Wrong password.", "auth/email-already-in-use": "This phone number is already registered. Try logging in.", "auth/weak-password": "Password must be at least 6 characters.", "auth/invalid-email": "Enter a valid phone number.", "auth/network-request-failed": "No internet connection.", "auth/too-many-requests": "Too many tries. Wait a few minutes." }[e.code] || e.message);
 
@@ -838,7 +832,7 @@ function renderAllNow() {
   $("noticeList").innerHTML = notices.map(n => `<div class="card">${esc(n.text)}<div class="row" style="margin-top:6px"><span>${dt(n.at)}</span>${isAdmin ? `<span><a style="color:#fca5a5;cursor:pointer" data-act="delNotice" data-id="${n.id}">Delete</a></span>` : ""}</div></div>`).join("") || `<div class="empty">No notices yet</div>`;
   if (curTab === "tabPlans" || curTab === "tabDeposit") renderPlans();
   if (curTab === "tabRecords") renderRecords();
-  if (me) renderTermsOp();
+  if (me) { renderTermsOp(); applyVisibility(); }
   if (curTab === "tabLedger") renderLedger();
   if (curTab === "tabRaffle") renderRaffle();
   if (isAdmin && (curTab === "tabAdmin" || curTab === "tabMachines")) renderAdmin();
@@ -957,6 +951,14 @@ function renderAdmin() {
   { const todo = users.filter(u => u.status === "pending").length + allSavings.filter(x => x.status === "awaiting" || x.status === "withdraw_requested").length + resets.length; $("admToday").textContent = "Today" + (todo ? " (" + todo + ")" : ""); }
   $("aLog").innerHTML = auditRows.map(x => `<div class="card" style="padding:10px"><div class="row"><span style="color:#7dd3fc;font-weight:800">${esc(x.type)}</span><span>${dt(x.at)}</span></div><div class="row"><span>${esc(x.byName || "")}</span><span></span></div><div class="note" style="text-align:left;word-break:break-all;margin:4px 0 0;font-size:.78rem">${esc(x.detail || "")}</div></div>`).join("") || `<div class="empty">No actions yet</div>`; $("aNums").innerHTML = adminNumCards(); $(curTab === "tabMachines" ? "mList" : "aPlans").innerHTML = adminPlanCards();
   $("aMembers").innerHTML = users.filter(u => u.status === "approved").map(u => `<div class="card"><div class="row"><span><b style="color:#fff">${esc(u.name)}</b> ${u.role === "admin" ? '<span class="tag active">Admin</span>' : ""}</span><span>+${esc(u.phone)}</span></div>${u.id !== myUid ? `<div class="actions">${u.role !== "admin" ? `<button class="btn-small" data-act="setPw" data-id="${u.id}">Set password</button>` : ""}<button class="btn-small grey" data-act="toggleAdmin" data-id="${u.id}">${u.role === "admin" ? "Remove admin" : "Make admin"}</button><button class="btn-small red" data-act="rejectUser" data-id="${u.id}">Remove</button></div>` : ""}</div>`).join("");
+}
+function applyVisibility() {
+  const hasConfirmed = mySavings.some(x => ["active", "withdraw_requested", "paid"].includes(x.status));
+  $("homeHow").style.display = hasConfirmed ? "none" : "block";
+  const showN = isAdmin || notices.length > 0;
+  $("homeNoticePanel").style.display = showN ? "" : "none"; $("tileNotices").style.display = showN ? "" : "none";
+  $("tileMessages").style.display = isAdmin || messages.length ? "" : "none";
+  $("tileRaffle").style.display = isAdmin || (raffleCfg.open && (raffleCfg.tiers || []).length) ? "" : "none";
 }
 function renderTermsOp() {
   const g = general || {}, any = g.operatorName || g.operatorStatus || g.operatorContact;
