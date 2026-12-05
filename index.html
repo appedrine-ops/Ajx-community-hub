@@ -66,11 +66,6 @@ h2.t{text-align:center;margin:8px 0 14px}
 .tag.awaiting{background:#92400e}.tag.active{background:#065f46}.tag.ready{background:#7652A8}.tag.paid{background:#047857}.tag.cancelled,.tag.rejected{background:#7c2d12}.tag.withdraw_requested{background:#b45309}
 .empty{text-align:center;color:var(--text-muted);padding:22px 8px}
 .note{color:var(--text-muted);font-size:.85rem;text-align:center;margin:10px 0 18px;line-height:1.4}
-.raffle-wheel-box{border:1px solid var(--border-color);border-radius:12px;padding:18px;text-align:center}
-.wheel-container{position:relative;width:230px;height:230px;margin:18px auto;border-radius:50%;border:8px solid var(--accent-yellow);overflow:hidden;box-shadow:0 0 30px rgba(250,204,21,.4)}
-.wheel-pointer{width:0;height:0;margin:0 auto -14px;border-left:16px solid transparent;border-right:16px solid transparent;border-top:24px solid var(--accent-red);position:relative;z-index:5}
-.wheel-disc{width:100%;height:100%;border-radius:50%;background:conic-gradient(#ef4444 0 60deg,#facc15 60deg 120deg,#10b981 120deg 180deg,#C4A7F7 180deg 240deg,#8b5cf6 240deg 300deg,#ec4899 300deg 360deg);transition:transform 5s cubic-bezier(.25,.1,.25,1)}
-.btn-spin{background:linear-gradient(90deg,var(--accent-yellow),#eab308);color:#000;font-weight:800;border:none;padding:13px 38px;border-radius:30px;font-size:1.15rem;cursor:pointer;margin-top:10px}
 .chat-box{height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px}
 .bubble{max-width:82%;padding:9px 13px;border-radius:14px;background:#34283F;font-size:.98rem;align-self:flex-start;word-wrap:break-word}
 .bubble.me{background:#7652A8;align-self:flex-end}
@@ -230,14 +225,13 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent }
   <details class="gd"><summary>4. Daily commission</summary><div class="gb"><p>Each machine shows a daily commission set by the admin. It is the amount the group plans to pay you. It is <b>not</b> bank interest, and it depends on the group being able to pay.</p><p>The admin can change a machine's price or commission for new deposits at any time. A deposit that is already confirmed keeps the commission it was confirmed with.</p></div></details>
   <details class="gd"><summary>5. Withdrawals</summary><div class="gb"><p>After the release date you can ask to withdraw in the app. The admin then pays your savings plus the commission you earned to the phone number on your account.</p><p>The payout time shown in the app is the time the admin aims for. Delays on the MTN or Airtel network, and any mobile money charges, follow those companies' own rules.</p></div></details>
   <details class="gd"><summary>6. Records and receipts</summary><div class="gb"><p>Every confirmed deposit and payout is written in a permanent record with a reference number. Entries are not edited. A mistake is fixed with a new entry.</p><p>Keep your receipts and your mobile money messages. They are your proof.</p></div></details>
-  <details class="gd"><summary>7. Raffle</summary><div class="gb"><p>You earn one raffle chance for each confirmed deposit. The prize depends on the size of that deposit and the prize levels shown in the app. The group can change or stop the raffle at any time. Prizes are paid by an admin.</p></div></details>
-  <details class="gd"><summary>8. Fair use</summary><div class="gb"><p>Do not send fake payment messages, try to change amounts or days, use another person's account, or attack the app. We may close accounts and refuse payouts connected to cheating.</p></div></details>
-  <details class="gd"><summary>9. Risks and changes</summary><div class="gb"><p>The app may be slow or unavailable at times, for example when the free limits of the service are used up or your internet is weak.</p><p>We may change these terms. When we do, the version number changes and you will be asked to agree again before you deposit.</p></div></details>
+  <details class="gd"><summary>7. Fair use</summary><div class="gb"><p>Do not send fake payment messages, try to change amounts or days, use another person's account, or attack the app. We may close accounts and refuse payouts connected to cheating.</p></div></details>
+  <details class="gd"><summary>8. Risks and changes</summary><div class="gb"><p>The app may be slow or unavailable at times, for example when the free limits of the service are used up or your internet is weak.</p><p>We may change these terms. When we do, the version number changes and you will be asked to agree again before you deposit.</p></div></details>
 
   <div class="sec">Privacy Notice</div>
-  <details class="gd"><summary>What we keep</summary><div class="gb"><p>Your name, phone number, your deposits, withdrawals, receipts and raffle plays, and the chat messages the admins post. Your password is kept by the sign-in service in a scrambled form that the group cannot read. Admins may also add a profile photo of themselves.</p></div></details>
+  <details class="gd"><summary>What we keep</summary><div class="gb"><p>Your name, phone number, your deposits, withdrawals, receipts, and the chat messages the admins post. Your password is kept by the sign-in service in a scrambled form that the group cannot read. Admins may also add a profile photo of themselves.</p></div></details>
   <details class="gd"><summary>Why we keep it</summary><div class="gb"><p>To run your account, confirm money, pay you, make receipts, keep honest records, and protect the group from fraud.</p></div></details>
-  <details class="gd"><summary>Who can see it</summary><div class="gb"><p>You see your own records. Admins see members' names, phone numbers and money records, because they must confirm and pay. Raffle winners, with their names and prize amounts, are visible to all members.</p></div></details>
+  <details class="gd"><summary>Who can see it</summary><div class="gb"><p>You see your own records. Admins see members' names, phone numbers and money records, because they must confirm and pay.</p></div></details>
   <details class="gd"><summary>Where it is stored</summary><div class="gb"><p>On Google's Firebase servers, which may be outside Uganda. Data is protected in transit, and the app only lets each person read what they are allowed to read. No system is perfectly safe.</p></div></details>
   <details class="gd"><summary>How long we keep it</summary><div class="gb"><p>Money records are kept for as long as the group needs them for its accounts or the law. Other details are kept while your account is open.</p></div></details>
   <details class="gd"><summary>Your rights</summary><div class="gb"><p>To the extent Uganda's Data Protection and Privacy Act allows, you can ask to see, correct or delete your personal details. Money records may have to be kept even if you close your account. Use the contact details under Who runs this app.</p></div></details>
@@ -304,23 +298,6 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent }
 
   <div id="tabNotices" class="tab-content" style="display:none"><h2 class="t">Notices</h2><div id="noticeList"></div></div>
 
-  <div id="tabRaffle" class="tab-content" style="display:none">
-    <h2 class="t">Group Raffle</h2>
-    <div class="raffle-wheel-box">
-      <p style="color:var(--accent-cyan)">You earn one chance for every confirmed deposit. The prize depends on how big that deposit is.</p>
-      <div class="wheel-container-wrap"><div class="wheel-pointer"></div><div class="wheel-container"><div class="wheel-disc" id="wheelDisc"></div></div></div>
-      <p id="raffleStatus" style="color:#F7F3FC;font-weight:700"></p>
-      <button class="btn-spin" id="playBtn">PLAY MY CHANCE</button>
-      <p id="raffleResult" style="margin-top:14px;font-weight:bold;color:var(--accent-yellow)"></p>
-    </div>
-    <div class="sec">Prize levels</div><div id="tierList"></div>
-    <div id="raffleAdmin" style="display:none">
-      <div class="sec">Raffle controls (admin)</div>
-      <div class="card"><div class="title" id="rfState"></div><div class="actions"><button class="btn-small" data-act="rfToggle" id="rfToggleBtn">Open</button><button class="btn-small" data-act="rfAddTier">+ Add prize level</button></div></div>
-      <div class="sec">Prizes to pay</div><div id="prizeList"></div>
-    </div>
-    <div class="sec">Recent winners</div><div id="drawAdminBar" style="display:none;text-align:right;margin-bottom:8px"><button class="btn-small red" data-act="clearDraws">Clear winners list</button></div><div id="drawList"></div>
-  </div>
 
   <div id="tabChats" class="tab-content" style="display:none">
     <h2 class="t">Group chat</h2>
@@ -381,7 +358,6 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent }
       <div class="my-sec">Community</div><div class="my-menu-grid">
       <div class="my-menu-item" id="tileNotices" data-tab="tabNotices"><div class="my-icon-btn"><i class="fa-solid fa-bell"></i></div><span class="my-menu-label">Notices</span></div>
       <div class="my-menu-item" id="tileMessages" data-tab="tabChats"><div class="my-icon-btn"><i class="fa-solid fa-comments"></i></div><span class="my-menu-label">Messages</span></div>
-      <div class="my-menu-item" id="tileRaffle" data-tab="tabRaffle"><div class="my-icon-btn"><i class="fa-solid fa-dharmachakra"></i></div><span class="my-menu-label">Raffle</span></div>
       <div class="my-menu-item" id="shareBtn"><div class="my-icon-btn"><i class="fa-solid fa-share-nodes"></i></div><span class="my-menu-label">Share</span></div>
       </div>
       <div class="my-sec">Help</div><div class="my-menu-grid">
@@ -518,11 +494,11 @@ const authMsg = e => ({ "auth/invalid-credential": "Wrong phone number or passwo
 let me = null, myUid = null, isAdmin = false;
 let lite = false;
 try { const sv = localStorage.getItem("ajx_lite"), c = navigator.connection; lite = sv === null ? !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) : sv === "1"; } catch (e) { }
-let auditRows = [], myPlays = [], prizes = [], termsFrom = "loginPage", gateShown = false;
+let auditRows = [], termsFrom = "loginPage", gateShown = false;
 const TERMS_VERSION = "1";
-let ledger = [], payNums = {}, general = {}, avatars = {}, raffleCfg = {};
+let ledger = [], payNums = {}, general = {}, avatars = {};
 let uRecent = [], uPending = [], uFound = [], memberCount = null, ledgerTotals = null;
-let resets = [], mySavings = [], allSavings = [], plans = [], users = [], notices = [], messages = [], draws = [];
+let resets = [], mySavings = [], allSavings = [], plans = [], users = [], notices = [], messages = [];
 let unsubs = [];
 
 // ---------- view helpers ----------
@@ -688,23 +664,18 @@ function startApp() {
   started = true;
   show("dashContainer"); openTab("tabHome");
   document.querySelectorAll(".adminOnly").forEach(x => x.style.display = isAdmin ? "" : "none");
-  $("raffleAdmin").style.display = isAdmin ? "block" : "none";
   if (isAdmin) {
     unsubs.push(onSnapshot(query(collection(db, "savings"), where("status", "in", ["awaiting", "active", "withdraw_requested"])), s => { allSavings = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); }, dbErr));
     unsubs.push(onSnapshot(query(collection(db, "savings"), where("phone", "==", me.phone)), s => { mySavings = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); }, dbErr));
   } else unsubs.push(onSnapshot(query(collection(db, "savings"), where("phone", "==", me.phone)), s => { mySavings = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); }, dbErr));
   unsubs.push(onSnapshot(doc(db, "settings", "avatars"), sn => { avatars = sn.exists() ? sn.data() : {}; renderChat(); }, dbErr));
-  unsubs.push(onSnapshot(doc(db, "settings", "raffle"), sn => { raffleCfg = sn.exists() ? sn.data() : {}; renderRaffle(); }, dbErr));
   unsubs.push(onSnapshot(doc(db, "settings", "general"), sn => { general = sn.exists() ? sn.data() : {}; renderAll(); }, dbErr));
   unsubs.push(onSnapshot(doc(db, "settings", "payNumbers"), sn => { payNums = sn.exists() ? sn.data() : {}; renderAll(); }, dbErr));
   unsubs.push(onSnapshot(isAdmin ? query(collection(db, "ledger"), orderBy("createdAt", "desc"), limit(100)) : query(collection(db, "ledger"), where("phone", "==", me.phone)), sn => { ledger = sn.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt)); renderAll(); }, dbErr));
   unsubs.push(onSnapshot(collection(db, "plans"), s => { plans = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); }, dbErr));
   unsubs.push(onSnapshot(query(collection(db, "notices"), orderBy("at", "desc"), limit(20)), s => { notices = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.at) - ms(a.at)); renderAll(); }, dbErr));
   unsubs.push(onSnapshot(query(collection(db, "messages"), orderBy("at", "desc"), limit(30)), s => { messages = s.docs.map(d => ({ id: d.id, ...d.data() })).reverse(); renderChat(); }, dbErr));
-  unsubs.push(onSnapshot(query(collection(db, "raffleSpins"), where("uid", "==", myUid), limit(200)), s => { myPlays = s.docs.map(d => ({ id: d.id, ...d.data() })); renderRaffle(); }, dbErr));
-  unsubs.push(onSnapshot(query(collection(db, "raffleSpins"), orderBy("at", "desc"), limit(10)), s => { draws = s.docs.map(d => ({ id: d.id, winnerName: d.data().name, ...d.data() })); renderDraws(); }, dbErr));
   if (isAdmin) unsubs.push(onSnapshot(query(collection(db, "auditLog"), orderBy("at", "desc"), limit(30)), s => { auditRows = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAll(); }, dbErr));
-  if (isAdmin) unsubs.push(onSnapshot(query(collection(db, "raffleSpins"), where("paid", "==", false), limit(100)), s => { prizes = s.docs.map(d => ({ id: d.id, ...d.data() })); renderRaffle(); }, dbErr));
   if (isAdmin) unsubs.push(onSnapshot(query(collection(db, "resetRequests"), limit(50)), s => { resets = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.at) - ms(a.at)); renderAll(); }, dbErr));
   if (isAdmin) {
     unsubs.push(onSnapshot(query(collection(db, "users"), orderBy("createdAt", "desc"), limit(200)), s => { uRecent = s.docs.map(d => ({ id: d.id, ...d.data() })); mergeUsers(); renderAll(); }, dbErr));
@@ -854,7 +825,6 @@ function renderAllNow() {
   if (curTab === "tabRecords") renderRecords();
   if (me) { renderTermsOp(); applyVisibility(); }
   if (curTab === "tabLedger") renderLedger();
-  if (curTab === "tabRaffle") renderRaffle();
   if (isAdmin && (curTab === "tabAdmin" || curTab === "tabMachines")) renderAdmin();
 }
 const SERIES = ["All", "A-series", "B-series", "C-series", "D-series"];
@@ -993,7 +963,6 @@ function applyVisibility() {
   const showN = isAdmin || notices.length > 0;
   $("homeNoticePanel").style.display = showN ? "" : "none"; $("tileNotices").style.display = showN ? "" : "none";
   $("tileMessages").style.display = isAdmin || messages.length ? "" : "none";
-  $("tileRaffle").style.display = isAdmin || (raffleCfg.open && (raffleCfg.tiers || []).length) ? "" : "none";
 }
 function renderTermsOp() {
   const g = general || {}, any = g.operatorName || g.operatorStatus || g.operatorContact;
@@ -1074,29 +1043,6 @@ function renderChat() {
   scrollChat();
 }
 function scrollChat() { const b = $("chatBox"); if (b) b.scrollTop = b.scrollHeight; }
-const tierFor = amt => [...(raffleCfg.tiers || [])].sort((a, b) => b.minDeposit - a.minDeposit).find(t => amt >= Number(t.minDeposit));
-const myChances = () => { const played = new Set(myPlays.map(x => x.savingId)); return mySavings.filter(x => ["active", "withdraw_requested", "paid"].includes(x.status) && !played.has(x.id) && tierFor(Number(x.amount))).sort((a, b) => (ms(a.activatedAt) || ms(a.createdAt)) - (ms(b.activatedAt) || ms(b.createdAt))); };
-function renderRaffle() {
-  if (!me) return;
-  const c = raffleCfg, tiers = [...(c.tiers || [])].sort((a, b) => a.minDeposit - b.minDeposit), ch = myChances();
-  let st;
-  if (!tiers.length) st = "No prizes have been set yet.";
-  else if (!c.open) st = "The raffle is closed right now." + (ch.length ? " You have " + ch.length + " chance(s) waiting." : "");
-  else if (ch.length) { const t = tierFor(Number(ch[0].amount)); st = "You have " + ch.length + " chance" + (ch.length > 1 ? "s" : "") + ". Next: your deposit of " + fmt(ch[0].amount) + " can win between " + fmt(t.minPrize) + " and " + fmt(t.maxPrize) + "."; }
-  else st = "No chances yet. Every confirmed deposit of " + fmt(tiers[0].minDeposit) + " or more gives you one chance.";
-  $("raffleStatus").textContent = st; $("playBtn").disabled = !(c.open && ch.length);
-  $("tierList").innerHTML = tiers.map((t, i) => `<div class="card"><div class="row"><span>Deposit ${fmt(t.minDeposit)} or more</span><span style="color:#6ee7b7;font-weight:800">${fmt(t.minPrize)} to ${fmt(t.maxPrize)}</span></div>${isAdmin ? `<div class="actions"><button class="btn-small red" data-act="rfDelTier" data-id="${i}">Delete</button></div>` : ""}</div>`).join("") || `<div class="empty">No prize levels yet</div>`;
-  if (isAdmin) {
-    $("rfState").textContent = "Raffle is " + (c.open ? "OPEN" : "CLOSED");
-    $("rfToggleBtn").textContent = c.open ? "Close raffle" : "Open raffle";
-    const unpaid = prizes.filter(x => Number(x.amount) > 0);
-    $("prizeList").innerHTML = unpaid.map(x => { const t = tierFor(Number(x.depositAmount)), ok = t && x.amount >= t.minPrize && x.amount <= t.maxPrize; return `<div class="card"><div class="title">${esc(x.name)} · ${fmt(x.amount)}</div><div class="row"><span>Phone</span><span>+${esc(x.phone)}</span></div><div class="row"><span>Deposit it came from</span><span>${fmt(x.depositAmount)}</span></div><div class="row"><span>Check</span><span style="font-weight:800;color:${ok ? "#6ee7b7" : "#fca5a5"}">${ok ? "Matches the prize level" : "Does not match, check before paying"}</span></div><div class="actions"><button class="btn-small green" data-act="markPrize" data-id="${x.id}">I have paid this prize</button></div></div>`; }).join("") || `<div class="empty">No prizes waiting</div>`;
-  }
-}
-function renderDraws() {
-  $("drawAdminBar").style.display = isAdmin && draws.length ? "block" : "none";
-  $("drawList").innerHTML = draws.map(d => `<div class="card"><div class="title">🎉 ${esc(d.winnerName)}</div>${d.amount ? `<div class="row"><span>Amount won</span><span style="color:#6ee7b7;font-weight:800">${fmt(d.amount)}</span></div>` : ""}<div class="row"><span>Deposit</span><span>${fmt(d.depositAmount || 0)}</span></div><div class="row"><span>Date</span><span>${dt(d.at)}</span></div>${isAdmin ? `<div class="actions"><button class="btn-small red" data-act="delDraw" data-id="${d.id}">Delete</button></div>` : ""}</div>`).join("") || `<div class="empty">No raffles yet</div>`;
-}
 
 // ---------- actions ----------
 async function action(act, id, el) {
@@ -1290,40 +1236,6 @@ async function action(act, id, el) {
       if (!confirm("Delete ALL chat messages? This cannot be undone.")) return;
       const r = await getDocs(query(collection(db, "messages"), limit(400))); const bt = writeBatch(db); r.docs.forEach(d => bt.delete(d.ref)); await bt.commit(); audit("clear chat", r.size + " messages"); alert("Chat cleared.");
     }
-    else if (act === "delDraw") { if (confirm("Delete this winner? That deposit gets its chance back.")) await deleteDoc(doc(db, "raffleSpins", id)); }
-    else if (act === "rfToggle") await setDoc(doc(db, "settings", "raffle"), { open: !raffleCfg.open }, { merge: true });
-    else if (act === "rfAddTier") {
-      modal(`<h3>Add a prize level</h3><label>Deposit of at least (UGX)</label><input id="tMin" type="number" inputmode="numeric" class="input-field plain" placeholder="30000"><label>Lowest prize (UGX)</label><input id="tLo" type="number" inputmode="numeric" class="input-field plain" placeholder="1000"><label>Highest prize (UGX)</label><input id="tHi" type="number" inputmode="numeric" class="input-field plain" placeholder="5000"><div class="err" id="mErr"></div><button class="btn-submit" id="mGo">Save prize level</button>`);
-      $("mGo").onclick = async () => {
-        const mn = Math.floor(Number($("tMin").value)), lo = Math.floor(Number($("tLo").value)), hi = Math.floor(Number($("tHi").value));
-        if (!(mn >= 0) || !(lo >= 0) || !(hi > 0) || hi < lo) return $("mErr").textContent = "Fill all three amounts. The highest prize must be the same or more than the lowest.";
-        const tiers = [...(raffleCfg.tiers || []).filter(t => Number(t.minDeposit) !== mn), { minDeposit: mn, minPrize: lo, maxPrize: hi }].sort((a, b) => a.minDeposit - b.minDeposit);
-        try { await setDoc(doc(db, "settings", "raffle"), { tiers, maxAll: Math.max(...tiers.map(t => t.maxPrize)), open: raffleCfg.open ?? false }, { merge: true }); closeModal(); } catch (e) { $("mErr").textContent = "Could not save. Check the rules are published."; }
-      };
-    }
-    else if (act === "rfDelTier") {
-      const tiers = (raffleCfg.tiers || []).slice().sort((a, b) => a.minDeposit - b.minDeposit); if (!confirm("Delete this prize level?")) return; tiers.splice(Number(id), 1);
-      await setDoc(doc(db, "settings", "raffle"), { tiers, maxAll: tiers.length ? Math.max(...tiers.map(t => t.maxPrize)) : 0 }, { merge: true });
-    }
-    else if (act === "markPrize") {
-      const x0 = prizes.find(y => y.id === id); if (!x0) return;
-      if (!confirm("Confirm you have paid " + x0.name + " " + fmt(x0.amount) + "?")) return;
-      try {
-        const pref = doc(db, "raffleSpins", id), cref = doc(db, "settings", "counter");
-        await runTransaction(db, async t => {
-          const ps = await t.get(pref); if (!ps.exists()) throw new Error("This prize no longer exists.");
-          const x = ps.data(); if (x.paid) throw new Error("This prize was already paid.");
-          const cs = await t.get(cref), n = (cs.exists() ? Number(cs.data().n) : 0) + 1, ref = "AJX-" + String(n).padStart(6, "0");
-          t.update(pref, { paid: true, paidAt: serverTimestamp(), payoutRef: ref });
-          t.set(cref, { n });
-          t.set(doc(collection(db, "ledger")), { ref, type: "prize", uid: x.uid, name: x.name, phone: x.phone, savingId: "", planName: "Raffle prize", amount: Number(x.amount), total: Number(x.amount), by: myUid, byName: me.name, createdAt: serverTimestamp() });
-        });
-      } catch (err) { alert(err.code ? "Could not mark as paid. Check the rules are published. (" + err.code + ")" : err.message); }
-    }
-    else if (act === "clearDraws") {
-      if (!confirm("Delete ALL winners? Every deposit gets its chance back.")) return;
-      const r = await getDocs(query(collection(db, "raffleSpins"), limit(400))); const bt = writeBatch(db); r.docs.forEach(d => bt.delete(d.ref)); await bt.commit(); audit("clear winners", r.size + " entries"); alert("Raffle history cleared.");
-    }
     else if (act === "delSaving") {
       const x = mySavings.find(y => y.id === id) || allSavings.find(y => y.id === id); if (!x || !["cancelled", "awaiting", "rejected"].includes(x.status)) return alert("Only cancelled, rejected or unconfirmed requests can be deleted.");
       if (confirm("Delete this request?")) await deleteDoc(doc(db, "savings", id));
@@ -1416,22 +1328,6 @@ $("supportBtn").addEventListener("click", () => {
   $("mGo").onclick = closeModal;
 });
 
-// lucky draw (admin): real random pick among approved members, saved for everyone to see
-let rot = 0;
-$("playBtn").addEventListener("click", async () => {
-  const ch = myChances(); if (!raffleCfg.open || !ch.length) return;
-  const dep = ch[0], tier = tierFor(Number(dep.amount));
-  $("playBtn").disabled = true;
-  const lo = Number(tier.minPrize), hi = Number(tier.maxPrize);
-  const amount = Math.min(hi, Math.max(lo, Math.round((lo + Math.random() * (hi - lo)) / 100) * 100));
-  const rec = { savingId: dep.id, uid: myUid, name: me.name, phone: me.phone, depositAmount: Number(dep.amount), tierMin: Number(tier.minDeposit), amount, paid: false, at: serverTimestamp() };
-  try { await setDoc(doc(db, "raffleSpins", dep.id), rec); }
-  catch (e) { renderRaffle(); return alert(e.code === "permission-denied" ? "This chance was already used, or the raffle has just closed." : "Could not play. Check your internet and try again."); }
-  rot += 1440 + Math.floor(Math.random() * 360);
-  $("wheelDisc").style.transform = `rotate(${rot}deg)`;
-  $("raffleResult").textContent = "Spinning...";
-  setTimeout(() => { $("raffleResult").textContent = "🎉 You won " + fmt(amount) + "!"; }, 5200);
-});
 
 // share the app link
 $("shareBtn").addEventListener("click", async () => {
