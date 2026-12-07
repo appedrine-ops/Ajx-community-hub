@@ -474,12 +474,16 @@ catch (e) { db = getFirestore(app); }
 const PAYMENTS_ON = false;      // true only after the server functions are deployed (full automatic payments)
 const FLW_PUBLIC_KEY = "";      // paste your Flutterwave PUBLIC key here to switch on Online Deposit (no server needed)
 const PAY_API = "https://ajx-savings-hub-api.appedrine.workers.dev";   // the payment bridge Worker
-let payBridge = false, payEnv = "", payTestAll = false;
+let payBridge = false, payEnv = "", payTestAll = false, payAllowed = false;
 const dayWord = n => Number(n) === 1 ? "1 day" : n + " days";
 // Real members only get the online MTN payment when the bridge runs in PRODUCTION. In the sandbox (pretend money) only admins can try it.
-const momoReady = () => !!PAY_API && payBridge && (payEnv === "production" || isAdmin || payTestAll);
+const momoReady = () => !!PAY_API && payBridge && (payEnv === "production" || payAllowed);
 async function checkPay() { if (!PAY_API) return; try { const r = await fetch(PAY_API + "/api/health", { cache: "no-store" }); const j = await r.json(); payBridge = !!(j && j.bridge); payEnv = (j && j.env) || ""; payTestAll = !!(j && j.testAll); } catch (e) { payBridge = false; } }
 checkPay();
+async function checkAllowed() {
+  payAllowed = false;
+  try { await checkPay(); if (!PAY_API || !payBridge || !auth.currentUser) return; const tok = await auth.currentUser.getIdToken(); const r = await fetch(PAY_API + "/api/pay/allowed", { headers: { authorization: "Bearer " + tok } }); const j = await r.json(); payAllowed = !!(j && j.allowed); } catch (e) { payAllowed = false; }
+}
 const ONLINE = () => PAYMENTS_ON || !!PAY_API || !!FLW_PUBLIC_KEY;
 const MAX_DEPOSIT = 5000000;
 let manualNext = false;
@@ -498,7 +502,7 @@ function resetIdle() {
   if (!keep) idleT = setTimeout(() => { if (me) signOut(auth); }, 15 * 60 * 1000);
 }
 ["click", "touchstart", "keydown", "scroll"].forEach(ev => addEventListener(ev, resetIdle, { passive: true }));
-const APP_VERSION = "2026-12-07 a";
+const APP_VERSION = "2026-12-07 b";
 document.querySelectorAll("[data-ver]").forEach(e => { e.textContent = "Version " + APP_VERSION; });
 const authMsg = e => ({ "auth/invalid-credential": "Wrong phone number or password.", "auth/user-not-found": "No account with this phone number.", "auth/wrong-password": "Wrong password.", "auth/email-already-in-use": "This phone number is already registered. Try logging in.", "auth/weak-password": "Password must be at least 6 characters.", "auth/invalid-email": "Enter a valid phone number.", "auth/network-request-failed": "No internet connection.", "auth/too-many-requests": "Too many tries. Wait a few minutes." }[e.code] || e.message);
 
@@ -673,6 +677,7 @@ let started = false;
 function startApp() {
   if (started) { renderAll(); return; }
   started = true;
+  checkAllowed();
   show("dashContainer"); openTab("tabHome");
   document.querySelectorAll(".adminOnly").forEach(x => x.style.display = isAdmin ? "" : "none");
   $("raffleAdmin").style.display = isAdmin ? "block" : "none";
@@ -1062,7 +1067,7 @@ function openConfirm(id) {
       const j = await (await fetch(PAY_API + "/api/pay/verify?savingId=" + encodeURIComponent(id), { headers: { authorization: "Bearer " + tok } })).json();
       const pay = (j.payments || []).find(x => x.status === "SUCCESSFUL"), any = (j.payments || [])[0];
       if (!$("cfVerify")) return;
-      $("cfVerify").innerHTML = pay ? `<b style="color:#6ee7b7">Verified by MTN: SUCCESSFUL</b> &middot; ${Number(pay.amount).toLocaleString()} ${esc(pay.currency)} &middot; ID ${esc(pay.financialTransactionId || "-")}${pay.env === "sandbox" ? " <b>(TEST MODE)</b>" : ""}` : any ? `<b style="color:#fca5a5">MTN says: ${esc(any.status)}</b>. Do not confirm.` : `No online MTN payment was found for this deposit. If it was paid by USSD, check your statement.`;
+      $("cfVerify").innerHTML = pay ? `<b style="color:#6ee7b7">Verified by MTN: SUCCESSFUL</b> &middot; ${Number(pay.amount).toLocaleString()} ${esc(pay.currency)} &middot; ID ${esc(pay.financialTransactionId || "-")}${pay.env === "sandbox" ? `<br><b style="color:#fca5a5">TEST PAYMENT: no real money moved. Do not confirm it for a real deposit.</b>` : ""}` : any ? `<b style="color:#fca5a5">MTN says: ${esc(any.status)}</b>. Do not confirm.` : `No online MTN payment was found for this deposit. If it was paid by USSD, check your statement.`;
     } catch (e) { if ($("cfVerify")) $("cfVerify").textContent = "Could not check with MTN right now."; }
   })();
   $("mGo").onclick = async () => {
